@@ -1,0 +1,1 @@
+# lamoomin.tarot.studio
