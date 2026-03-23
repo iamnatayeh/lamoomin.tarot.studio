@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ 塔羅靈感工作室</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#13100c;--bg2:#1b1712;--bg3:#221d15;--bg4:#2a2318;
+  --ink:#f0e8d8;--ink2:#c8b898;--ink3:#907868;--ink4:#584838;
+  --gold:#c49a38;--gold2:#e0b84a;--gold3:#f5d87a;
+  --goldf:rgba(196,154,56,.1);--goldb:rgba(196,154,56,.22);--goldb2:rgba(196,154,56,.4);
+  --purple:#9b8ee0;--purplef:rgba(155,142,224,.1);--purpleb:rgba(155,142,224,.22);
+  --teal:#5aada0;--tealf:rgba(90,173,160,.1);--tealb:rgba(90,173,160,.22);
+  --red:#c06060;--redf:rgba(192,96,96,.1);--redb:rgba(192,96,96,.22);
+  --border:rgba(196,154,56,.14);--border2:rgba(196,154,56,.28);
+}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--bg);min-height:100vh;color:var(--ink);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 45% at 10% 15%,rgba(100,60,10,.2) 0%,transparent 60%),radial-gradient(ellipse 45% 55% at 90% 85%,rgba(50,35,80,.18) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* ── SIDEBAR ── */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:196px;flex-shrink:0;background:rgba(10,7,4,.96);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;backdrop-filter:blur(20px)}
+.slogo{padding:1.4rem 1.1rem .9rem;border-bottom:1px solid var(--border)}
+.slogo-t{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--gold2);letter-spacing:.06em;line-height:1.3}
+.slogo-s{font-size:10px;color:var(--ink4);margin-top:3px;letter-spacing:.04em}
+.snav{flex:1;padding:.5rem 0;overflow-y:auto}
+.si{display:flex;align-items:center;gap:9px;padding:.6rem 1.1rem;color:var(--ink3);font-size:13px;cursor:pointer;transition:all .15s;border-left:2px solid transparent;letter-spacing:.02em;user-select:none}
+.si:hover{color:var(--ink2);background:rgba(196,154,56,.05)}
+.si.active{color:var(--gold2);background:var(--goldf);border-left-color:var(--gold)}
+.si-icon{font-size:14px;min-width:17px;text-align:center;opacity:.7}
+.si.active .si-icon{opacity:1}
+.sbadge{margin-left:auto;font-size:10px;padding:1px 6px;background:var(--goldf);border-radius:20px;color:var(--gold);border:1px solid var(--goldb)}
+.sfoot{padding:.8rem 1.1rem;border-top:1px solid var(--border)}
+.sync-row{display:flex;align-items:center;gap:6px;margin-bottom:.6rem}
+.cdot{width:6px;height:6px;border-radius:50%;background:#4a9;flex-shrink:0}
+.cdot.saving{background:var(--gold);animation:blink .6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.slbl{font-size:10px;color:var(--ink4)}
+.sfoot-btns{display:flex;flex-direction:column;gap:5px}
+.sfoot-btn{width:100%;padding:5px 8px;background:transparent;border:1px solid var(--ink4);border-radius:2px;color:var(--ink4);font-family:'EB Garamond',serif;font-size:11px;cursor:pointer;transition:all .15s;letter-spacing:.04em;text-align:center}
+.sfoot-btn:hover{border-color:var(--ink3);color:var(--ink3)}
+.sfoot-btn.gold{border-color:var(--goldb);color:var(--gold)}
+.sfoot-btn.gold:hover{border-color:var(--gold2);color:var(--gold2)}
+
+/* ── MAIN ── */
+.main{margin-left:196px;flex:1;padding:1.8rem 1.75rem;min-height:100vh}
+.panel{display:none}.panel.active{display:block}
+.ph{margin-bottom:1.5rem}
+.ptitle{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;color:var(--gold2);letter-spacing:.03em;margin-bottom:3px}
+.psub{font-size:13px;color:var(--ink3);font-style:italic}
+
+/* ── CARDS ── */
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:1.25rem;margin-bottom:.85rem;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.ctitle{font-family:'Cormorant Garamond',serif;font-size:13.5px;font-weight:600;color:var(--ink2);margin-bottom:.85rem;display:flex;align-items:center;gap:7px;letter-spacing:.04em}
+.ctitle::after{content:'';flex:1;height:.5px;background:var(--border)}
+
+/* ── FORM ── */
+.fl{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+input[type=text],input[type=url],input[type=number],textarea,select{width:100%;padding:8px 11px;border:1px solid var(--ink4);border-radius:2px;background:rgba(255,255,255,.03);font-family:'EB Garamond',serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s;margin-bottom:9px}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+input::placeholder,textarea::placeholder{color:var(--ink4)}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+select{appearance:none;cursor:pointer;color:var(--ink2)}
+select option{background:var(--bg3);color:var(--ink)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 15px;border-radius:2px;font-family:'EB Garamond',serif;font-size:13.5px;cursor:pointer;transition:all .15s;letter-spacing:.04em;border:none}
+.btn-gold{background:var(--gold);color:var(--bg)}.btn-gold:hover{background:var(--gold2)}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--ink2)}.btn-outline:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn-ghost{background:transparent;border:1px solid var(--ink4);color:var(--ink3)}.btn-ghost:hover{color:var(--ink2);border-color:var(--ink3)}
+.btn-purple{background:var(--purplef);border:1px solid var(--purpleb);color:var(--purple)}.btn-purple:hover{background:rgba(155,142,224,.2)}
+.btn-teal{background:var(--tealf);border:1px solid var(--tealb);color:var(--teal)}.btn-teal:hover{background:rgba(90,173,160,.18)}
+.btn-sm{padding:4px 9px;font-size:11.5px}
+.btn-del{background:transparent;border:1px solid var(--redb);color:var(--red);font-size:11px;padding:3px 8px}.btn-del:hover{background:var(--redf)}
+.btn-full{width:100%;justify-content:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.sp{display:inline-block;width:13px;height:13px;border:2px solid rgba(196,154,56,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── TYPE TABS ── */
+.ttabs{display:flex;border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-bottom:.85rem}
+.ttab{flex:1;padding:7px;text-align:center;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:13.5px;font-weight:500;color:var(--ink3);background:transparent;border:none;transition:all .15s;letter-spacing:.04em}
+.ttab.active-r{color:var(--gold2);background:var(--goldf)}
+.ttab.active-c{color:var(--purple);background:var(--purplef)}
+.ttab.active-a{color:var(--ink2);background:rgba(255,255,255,.05)}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:20px;font-family:'EB Garamond',serif}
+.b-r{background:var(--goldf);color:var(--gold2);border:1px solid var(--goldb)}
+.b-c{background:var(--purplef);color:var(--purple);border:1px solid var(--purpleb)}
+.b-pending{background:rgba(196,154,56,.1);color:var(--gold);border:1px solid var(--goldb)}
+.b-draft{background:var(--purplef);color:var(--purple);border:1px solid var(--purpleb)}
+.b-done{background:var(--tealf);color:var(--teal);border:1px solid var(--tealb)}
+.b-cat{background:rgba(255,255,255,.05);color:var(--ink3);border:1px solid rgba(255,255,255,.08)}
+.b-hot{background:rgba(220,140,60,.1);color:#e0a060;border:1px solid rgba(220,140,60,.2)}
+
+/* ── FILTER PILLS ── */
+.fpills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.85rem}
+.fp{padding:3px 11px;border:1px solid var(--ink4);border-radius:20px;font-size:12px;cursor:pointer;background:transparent;color:var(--ink3);font-family:'EB Garamond',serif;transition:all .15s}
+.fp.active{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.fp.active-p{background:var(--purple);border-color:var(--purple);color:#fff}
+
+/* ── IDEA LIST ── */
+.iitem{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:.5px solid var(--border)}
+.iitem:last-child{border-bottom:none;padding-bottom:0}.iitem:first-child{padding-top:0}
+.inum{font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--ink4);min-width:20px;padding-top:2px;font-style:italic}
+.ibody{flex:1;min-width:0}
+.itxt{font-size:14px;color:var(--ink);line-height:1.5;margin-bottom:4px}
+.imeta{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:2px}
+.inote{font-size:12px;color:var(--ink3);font-style:italic}
+.iacts{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.ssel{padding:3px 7px;font-size:11px;margin:0;width:auto;border:1px solid var(--ink4);border-radius:2px;background:var(--bg3);color:var(--ink2);cursor:pointer}
+
+/* ── AI OUTPUT CARDS ── */
+.aitem{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:3px;margin-bottom:5px;transition:border-color .2s}
+.aitem:hover{border-color:var(--border2)}
+.ainum{font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--ink4);min-width:20px;padding-top:2px;font-style:italic}
+.aibody{flex:1}
+.aititle{font-size:14px;color:var(--ink);line-height:1.5;margin-bottom:3px}
+.aisub{font-size:12px;color:var(--ink3);font-style:italic}
+.ai-save{padding:4px 10px;background:var(--goldf);border:1px solid var(--goldb);border-radius:2px;font-size:11px;color:var(--gold2);cursor:pointer;font-family:'EB Garamond',serif;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.ai-save:hover{background:rgba(196,154,56,.22)}
+.ai-save.saved{background:var(--tealf);border-color:var(--tealb);color:var(--teal)}
+
+/* ── FORMAT HINT ── */
+.fhint{background:var(--goldf);border:1px solid var(--goldb);border-radius:3px;padding:.65rem .9rem;margin-bottom:.85rem;font-size:12px;color:var(--gold2);line-height:1.7}
+
+/* ── BRAND PROFILE DISPLAY ── */
+.brand-tag{display:inline-block;padding:3px 10px;background:var(--goldf);border:1px solid var(--goldb);border-radius:20px;font-size:12px;color:var(--gold2);margin:2px}
+.brand-row{margin-bottom:.8rem}
+.brand-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin-bottom:.3rem}
+.brand-val{font-size:14px;color:var(--ink2);line-height:1.6}
+
+/* ── STATS ── */
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:1.2rem}
+.sbox{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.85rem;text-align:center}
+.snum{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--gold2);line-height:1;margin-bottom:3px}
+.slbl{font-size:10px;color:var(--ink4);letter-spacing:.08em;text-transform:uppercase}
+.bar-row{display:flex;align-items:center;gap:9px;padding:5px 0;border-bottom:.5px solid var(--border)}
+.bar-row:last-child{border-bottom:none}
+.bar-lbl{font-size:13px;color:var(--ink2);min-width:80px}
+.bar-track{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;transition:width .5s ease}
+.bar-cnt{font-size:12px;color:var(--ink3);min-width:20px;text-align:right}
+.prog-label{font-size:12px;color:var(--ink3);margin-bottom:4px}
+.prog-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:.4rem}
+.prog-fill{height:100%;border-radius:3px;background:var(--gold);transition:width .5s}
+
+/* ── CALENDAR ── */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-month{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--gold2);letter-spacing:.04em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dow{text-align:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);padding:.3rem 0}
+.cal-day{min-height:86px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;padding:5px 5px;cursor:pointer;transition:border-color .15s;position:relative}
+.cal-day:hover{border-color:var(--border2)}
+.cal-day.today{border-color:var(--gold);background:var(--goldf)}
+.cal-day.other{opacity:.3;pointer-events:none}
+.cal-day.drag-over{border-color:var(--gold2)!important;background:rgba(196,154,56,.12)!important}
+.cal-dn{font-size:11px;color:var(--ink4);margin-bottom:2px;font-family:'Cormorant Garamond',serif}
+.cal-day.today .cal-dn{color:var(--gold2);font-weight:600}
+.cal-chip{font-size:10.5px;padding:2px 5px;border-radius:2px;margin-bottom:2px;line-height:1.3;cursor:grab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block;user-select:none}
+.cal-chip.r{background:var(--goldf);border:1px solid var(--goldb);color:var(--gold2)}
+.cal-chip.c{background:var(--purplef);border:1px solid var(--purpleb);color:var(--purple)}
+.cal-chip.done{opacity:.45;text-decoration:line-through}
+.cal-wstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:1rem}
+.cwbox{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.7rem;text-align:center}
+.cwnum{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--gold2)}
+.cwlbl{font-size:10px;color:var(--ink4);letter-spacing:.07em;text-transform:uppercase;margin-top:1px}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(6px)}
+.modal{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:1.5rem;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;box-shadow:0 16px 60px rgba(0,0,0,.6)}
+.modal-h{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--gold2);margin-bottom:.3rem;letter-spacing:.04em}
+.modal-sub{font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:1rem}
+.pick-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);border-radius:2px;cursor:pointer;margin-bottom:4px;transition:all .15s}
+.pick-item:hover{border-color:var(--border2);background:var(--goldf)}
+.sched-row{display:flex;align-items:center;gap:7px;padding:7px 9px;background:var(--bg2);border:1px solid var(--border);border-radius:2px;margin-bottom:4px}
+
+/* ── SCRIPT OUTLINE ── */
+.outline-sec{background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;margin-bottom:.6rem}
+.outline-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.outline-txt{font-size:13px;color:var(--ink2);line-height:1.7}
+
+/* ── POLISH VARIANTS ── */
+.variant{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:1rem;margin-bottom:.6rem;cursor:pointer;transition:border-color .2s}
+.variant:hover{border-color:var(--border2)}
+.variant.picked{border-color:var(--gold);background:var(--goldf)}
+.variant-n{font-size:11px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+.variant-t{font-size:15px;color:var(--ink);line-height:1.5}
+.variant-why{font-size:12px;color:var(--ink3);font-style:italic;margin-top:.3rem}
+
+/* ── COMPETITOR LAYOUT ── */
+.two-col{display:grid;grid-template-columns:260px 1fr;gap:1rem;align-items:start}
+.citem{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:2px;cursor:pointer;transition:all .15s;border:1px solid transparent;margin-bottom:3px}
+.citem:hover{background:var(--goldf);border-color:var(--border)}
+.citem.active{background:var(--goldf);border-color:var(--goldb)}
+.cavat{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;flex-shrink:0;background:var(--bg2);color:var(--ink2);border:1px solid var(--border)}
+.ai-result{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:1.3rem;min-height:200px}
+.ai-empty{text-align:center;padding:2.5rem 1rem;color:var(--ink4);font-style:italic;font-size:14px;line-height:2}
+.ana-h{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:.7rem;display:flex;align-items:center;gap:7px;letter-spacing:.04em}
+.ana-h::after{content:'';flex:1;height:.5px;background:var(--border)}
+.gap-item{background:var(--purplef);border:1px solid var(--purpleb);border-radius:3px;padding:8px 11px;margin-bottom:5px}
+.diff-box{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:3px;padding:.8rem 1rem;margin-bottom:.6rem}
+.prog-bar{height:2px;background:var(--border);border-radius:1px;overflow:hidden;margin-bottom:.8rem}
+.prog-bar-f{height:100%;background:var(--gold);border-radius:1px;transition:width .5s ease;width:0}
+
+/* ── IG GUIDE ── */
+.guide-toggle{width:100%;display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--goldf);border:1px solid var(--goldb);border-radius:2px;cursor:pointer;font-family:'EB Garamond',serif;font-size:12px;color:var(--gold2);margin-bottom:8px;letter-spacing:.03em}
+.guide-arrow{font-size:10px;transition:transform .2s;flex-shrink:0}
+.guide-box{display:none;background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:1rem;margin-bottom:8px}
+.guide-step{margin-bottom:.9rem;padding-bottom:.9rem;border-bottom:.5px solid var(--border)}
+.guide-step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.guide-num{width:20px;height:20px;border-radius:50%;background:var(--goldf);border:1px solid var(--goldb);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold2);flex-shrink:0}
+kbd{background:var(--bg3);border:1px solid var(--ink4);border-radius:2px;padding:1px 5px;font-size:11px;font-family:monospace;color:var(--ink2)}
+
+/* ── AI SUGGEST SCHEDULE ── */
+.sug-day{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.7rem .9rem;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.sug-date{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold2);min-width:60px}
+.sug-title{font-size:13px;color:var(--ink2);flex:1;line-height:1.4}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--bg3);border:1px solid var(--border2);color:var(--ink);padding:8px 14px;border-radius:3px;font-size:13px;font-family:'EB Garamond',serif;opacity:0;transform:translateY(5px);transition:all .28s;z-index:999;pointer-events:none;max-width:280px}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ── MOBILE ── */
+@media(max-width:680px){
+  .sidebar{width:100%;height:48px;flex-direction:row;bottom:auto;border-right:none;border-bottom:1px solid var(--border);position:fixed;top:0}
+  .slogo,.sfoot{display:none}
+  .snav{display:flex;flex-direction:row;padding:0;align-items:center;overflow-x:auto}
+  .si{padding:.4rem .8rem;border-left:none;border-bottom:2px solid transparent;white-space:nowrap;font-size:12px}
+  .si.active{border-bottom-color:var(--gold);background:transparent;border-left:none}
+  .sbadge{display:none}
+  .main{margin-left:0;margin-top:48px;padding:1.2rem .9rem}
+  .two-col{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .fg2,.fg3{grid-template-columns:1fr}
+  .cal-day{min-height:60px}
+}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--ink4);border-radius:3px}
+
+/* ── ANALYTICS ── */
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:1rem}
+.mbox{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.85rem;text-align:center}
+.mnum{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold2);line-height:1;margin-bottom:2px}
+.mlbl{font-size:10px;color:var(--ink4);letter-spacing:.07em;text-transform:uppercase}
+.post-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:.5px solid var(--border)}
+.post-row:last-child{border-bottom:none}
+.post-title{flex:1;font-size:13px;color:var(--ink2);line-height:1.3;min-width:0}
+.post-stats{display:flex;gap:10px;flex-shrink:0}
+.pstat{text-align:center;min-width:36px}
+.pstat-n{font-size:13px;font-weight:500;color:var(--ink2);font-family:'Cormorant Garamond',serif}
+.pstat-l{font-size:9px;color:var(--ink4);letter-spacing:.06em;text-transform:uppercase}
+.insight-box{background:var(--goldf);border:1px solid var(--goldb);border-radius:3px;padding:.9rem 1rem;margin-bottom:.7rem}
+.insight-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.insight-txt{font-size:13px;color:var(--ink2);line-height:1.6}
+
+/* ── FEEDBACK ── */
+.fb-item{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:1rem;margin-bottom:.6rem}
+.fb-quote{font-size:14px;color:var(--ink);line-height:1.6;margin-bottom:.5rem;font-style:italic}
+.emotion-tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;margin:2px;font-family:'EB Garamond',serif}
+.et-positive{background:var(--tealf);color:var(--teal);border:1px solid var(--tealb)}
+.et-need{background:var(--purplef);color:var(--purple);border:1px solid var(--purpleb)}
+.et-resonance{background:var(--goldf);color:var(--gold2);border:1px solid var(--goldb)}
+
+/* ── HOTSPOT ── */
+.hot-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+@media(max-width:720px){.hot-layout{grid-template-columns:1fr}}
+.cal-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:.5px solid var(--border)}
+.cal-item:last-child{border-bottom:none}
+.cal-date-badge{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold2);min-width:68px;flex-shrink:0;padding-top:1px}
+.cal-event-name{font-size:13px;color:var(--ink2);flex:1;line-height:1.4}
+.cal-event-type{font-size:10px;padding:1px 7px;border-radius:20px;flex-shrink:0}
+.et-solar{background:var(--goldf);color:var(--gold);border:1px solid var(--goldb)}
+.et-lunar{background:rgba(180,150,230,.1);color:#b090e0;border:1px solid rgba(180,150,230,.2)}
+.et-astro{background:var(--purplef);color:var(--purple);border:1px solid var(--purpleb)}
+.hot-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;background:var(--redf);border:1px solid var(--redb);border-radius:20px;font-size:12px;color:#e08080;margin:3px;cursor:pointer;transition:all .15s}
+.hot-chip:hover{background:rgba(192,96,96,.18)}
+.hot-chip-x{opacity:.6;font-size:10px}
+.hot-chip.selected{background:rgba(192,96,96,.25);border-color:var(--red);color:var(--red)}
+.cal-highlight{border-left:2px solid var(--gold)!important;background:var(--goldf)!important}
+
+/* SCRIPT TOOL */
+.script-sec{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.9rem 1rem;margin-bottom:.6rem}
+.script-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;font-weight:500}
+.script-line{font-size:14px;color:var(--ink);line-height:1.9;padding:.2rem 0;border-bottom:.5px solid var(--border)}
+.script-line:last-child{border-bottom:none}
+.caption-out{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:1rem;font-size:13.5px;color:var(--ink2);line-height:1.8;white-space:pre-wrap}
+.copy-btn{padding:4px 11px;background:var(--goldf);border:1px solid var(--goldb);border-radius:2px;font-size:11px;color:var(--gold2);cursor:pointer;font-family:'EB Garamond',serif}
+
+/* QUARTERLY */
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:640px){.q-grid{grid-template-columns:1fr}}
+.q-pillar{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:1rem}
+.q-pillar-h{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:.7rem}
+.q-month{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:.9rem 1rem;margin-bottom:.6rem}
+.q-month-h{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:.4rem}
+
+/* GAP ALERTS */
+.gap-alert{display:flex;align-items:center;gap:9px;padding:.65rem .9rem;background:var(--redf);border:1px solid var(--redb);border-radius:3px;margin-bottom:.5rem}
+.gap-ok{display:flex;align-items:center;gap:9px;padding:.65rem .9rem;background:var(--tealf);border:1px solid var(--tealb);border-radius:3px;margin-bottom:.5rem}
+
+/* ANALYTICS */
+.m3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:1rem}
+.mbox{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.85rem;text-align:center}
+.mnum{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold2);line-height:1;margin-bottom:2px}
+.mlbl{font-size:10px;color:var(--ink4);letter-spacing:.07em;text-transform:uppercase}
+.insight-box{background:var(--goldf);border:1px solid var(--goldb);border-radius:3px;padding:.8rem 1rem;margin-bottom:.6rem}
+.insight-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.post-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:.5px solid var(--border)}
+.post-row:last-child{border-bottom:none}
+.post-stats{display:flex;gap:10px;flex-shrink:0}
+.pstat{text-align:center;min-width:34px}
+.pstat-n{font-size:13px;font-weight:500;color:var(--ink2);font-family:'Cormorant Garamond',serif}
+.pstat-l{font-size:9px;color:var(--ink4)}
+.custom-evt{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--border)}
+.custom-evt:last-child{border-bottom:none}
+
+.dir-checked{border-color:var(--goldb)!important;background:var(--goldf)!important}
+
+/* DIRECTION PICKER */
+.dir-picker{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.75rem .9rem;margin-bottom:.85rem}
+.dp-btn{padding:4px 11px;border-radius:20px;font-size:12px;cursor:pointer;font-family:'EB Garamond',serif;background:transparent;border:1px solid var(--ink4);color:var(--ink4);transition:all .15s}
+.dp-btn.active{background:var(--goldf);border-color:var(--goldb);color:var(--gold2)}
+.dp-btn:hover{border-color:var(--ink3);color:var(--ink3)}
+.dp-btn.active:hover{background:rgba(196,154,56,.22)}
+
+/* QUICK CAPTURE FLOAT BTN */
+.qc-fab{position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;box-shadow:0 4px 20px rgba(196,154,56,.45);z-index:200;transition:all .2s;font-family:serif}
+.qc-fab:hover{background:var(--gold2);transform:scale(1.08)}
+.qc-modal{position:fixed;bottom:5rem;right:1.5rem;width:300px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:1.1rem;z-index:201;box-shadow:0 8px 32px rgba(0,0,0,.5);display:none}
+.qc-modal.open{display:block}
+
+/* FEELING CHIPS */
+.feel-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.6rem}
+.feel-chip{padding:4px 10px;border-radius:20px;font-size:12px;cursor:pointer;font-family:'EB Garamond',serif;border:1px solid var(--border);background:transparent;color:var(--ink3);transition:all .15s}
+.feel-chip.sel-fire{background:rgba(220,100,60,.15);border-color:rgba(220,100,60,.4);color:#e07050}
+.feel-chip.sel-good{background:var(--tealf);border-color:var(--tealb);color:var(--teal)}
+.feel-chip.sel-ok{background:rgba(255,255,255,.05);border-color:var(--ink4);color:var(--ink3)}
+.feel-chip.sel-dm{background:var(--purplef);border-color:var(--purpleb);color:var(--purple)}
+
+/* COUNTDOWN */
+.countdown-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.5rem}
+.cd-item{display:flex;align-items:center;gap:10px;padding:.6rem .85rem;background:var(--bg2);border:1px solid var(--border);border-radius:3px}
+.cd-days{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--gold2);min-width:36px;text-align:center;line-height:1}
+.cd-days.today{color:var(--red)}
+.cd-days.tomorrow{color:var(--teal)}
+.cd-title{font-size:13px;color:var(--ink2);flex:1;line-height:1.3}
+.cd-type-badge{flex-shrink:0}
+
+/* COMBO PACK */
+.combo-card{background:var(--bg2);border:1px solid var(--goldb);border-radius:3px;padding:1rem 1.1rem;margin-bottom:.65rem}
+.combo-week-h{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--gold2);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.combo-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:.5px solid var(--border)}
+.combo-item:last-child{border-bottom:none}
+.combo-day{font-size:11px;color:var(--ink4);min-width:52px;padding-top:2px;font-style:italic}
+.combo-role{font-size:10px;padding:2px 7px;border-radius:20px;flex-shrink:0;margin-top:2px}
+.role-warm{background:var(--redf);color:#e09080;border:1px solid var(--redb)}
+.role-deep{background:var(--purplef);color:var(--purple);border:1px solid var(--purpleb)}
+.role-engage{background:var(--tealf);color:var(--teal);border:1px solid var(--tealb)}
+</style>
+</head>
+<body>
+
+<style>
+#pw-screen{position:fixed;inset:0;background:#13100c;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem}
+#pw-screen .pw-logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:#e0b84a;letter-spacing:.08em;text-align:center}
+#pw-screen .pw-sub{font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#584838;font-style:italic}
+#pw-screen input{width:220px;padding:10px 14px;border:1px solid rgba(196,154,56,.3);border-radius:3px;background:rgba(255,255,255,.04);font-family:'EB Garamond',Georgia,serif;font-size:16px;color:#f0e8d8;outline:none;text-align:center;letter-spacing:.2em}
+#pw-screen input:focus{border-color:rgba(196,154,56,.7)}
+#pw-screen button{padding:9px 28px;background:#c49a38;border:none;border-radius:2px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#13100c;cursor:pointer;letter-spacing:.06em}
+#pw-screen button:hover{background:#e0b84a}
+#pw-screen .pw-err{font-size:12px;color:#c06060;font-style:italic;min-height:16px}
+</style>
+<div id="pw-screen">
+  <div class="pw-logo">✦ 塔羅靈感工作室</div>
+  <div class="pw-sub">請輸入密碼進入</div>
+  <input type="password" id="pw-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPW()">
+  <button onclick="checkPW()">進入</button>
+  <div class="pw-err" id="pw-err"></div>
+</div>
+<script>
+(function(){
+  if(sessionStorage.getItem('tarot_auth')==='ok'){
+    document.getElementById('pw-screen').style.display='none';
+  }
+})();
+function checkPW(){
+  const v=document.getElementById('pw-input').value;
+  if(v==='19970805'){
+    sessionStorage.setItem('tarot_auth','ok');
+    document.getElementById('pw-screen').style.display='none';
+  } else {
+    document.getElementById('pw-err').textContent='密碼錯誤，請再試一次';
+    document.getElementById('pw-input').value='';
+    document.getElementById('pw-input').focus();
+  }
+}
+</script>
+
+<div class="layout">
+
+<!-- ══════ SIDEBAR ══════ -->
+<aside class="sidebar">
+  <div class="slogo">
+    <div class="slogo-t">✦ 塔羅靈感工作室</div>
+    <div class="slogo-s">Tarot Content Studio</div>
+  </div>
+  <nav class="snav">
+    <div class="si active" onclick="go('brand')" id="n-brand"><span class="si-icon">🏠</span>品牌設定</div>
+    <div class="si" onclick="go('ideas')" id="n-ideas"><span class="si-icon">💡</span>靈感庫<span class="sbadge" id="b-ideas">0</span></div>
+    <div class="si" onclick="go('gen')" id="n-gen"><span class="si-icon">✦</span>AI 生成題目</div>
+    <div class="si" onclick="go('polish')" id="n-polish"><span class="si-icon">✏️</span>題目潤飾</div>
+    <div class="si" onclick="go('compete')" id="n-compete"><span class="si-icon">🔍</span>競品分析<span class="sbadge" id="b-compete">0</span></div>
+    <div class="si" onclick="go('audience')" id="n-audience"><span class="si-icon">💬</span>觀眾問題<span class="sbadge" id="b-aud">0</span></div>
+    <div class="si" onclick="go('calendar')" id="n-calendar"><span class="si-icon">📅</span>月曆排程</div>
+    <div class="si" onclick="go('analytics')" id="n-analytics"><span class="si-icon">📈</span>內容數據庫</div>
+    <div class="si" onclick="go('feedback')" id="n-feedback"><span class="si-icon">💌</span>顧客回饋</div>
+    <div class="si" onclick="go('hotspot')" id="n-hotspot"><span class="si-icon">🔮</span>玄學熱點</div>
+    <div class="si" onclick="go('script')" id="n-script"><span class="si-icon">📝</span>腳本工具</div>
+    <div class="si" onclick="go('quarterly')" id="n-quarterly"><span class="si-icon">🎯</span>季度策略</div>
+    <div class="si" onclick="go('stats')" id="n-stats"><span class="si-icon">📊</span>統計總覽</div>
+  </nav>
+  <div class="sfoot">
+    <div class="sync-row"><div class="cdot" id="cdot"></div><span class="slbl" id="slbl">已儲存</span></div>
+    <div id="sidebar-cd" style="margin-bottom:.6rem;display:none">
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:.35rem">即將發布</div>
+    <div id="sidebar-cd-item" style="font-size:12px;color:var(--ink2);line-height:1.5"></div>
+  </div>
+  <div class="sfoot-btns">
+      <button class="sfoot-btn gold" onclick="exportJSON()">↓ 匯出備份</button>
+      <label class="sfoot-btn" style="cursor:pointer">↑ 匯入備份<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════ MAIN ══════ -->
+<main class="main">
+
+<!-- ── 品牌設定 ── -->
+<div class="panel" id="panel-brand">
+  <div class="ph"><h2 class="ptitle">🏠 品牌設定</h2><p class="psub">填一次，全系統 AI 生成都會參考這份資料，讓內容完全符合你的風格</p></div>
+  <div class="card">
+    <div class="ctitle">品牌基礎</div>
+    <div class="fg2">
+      <div><label class="fl">品牌名稱</label><input type="text" id="b-name" placeholder="例：月之塔羅"></div>
+      <div><label class="fl">主力平台</label>
+        <select id="b-platform"><option value="ig">Instagram 為主</option><option value="blog">部落格為主</option><option value="both">兩者並重</option></select>
+      </div>
+    </div>
+    <label class="fl">目標受眾（你主要在幫誰說話？）</label>
+    <input type="text" id="b-audience" placeholder="例：25-35歲、感情迷茫的台灣女生、有點信任塔羅但還在觀望的人">
+    <label class="fl">品牌風格關鍵字（用逗號分隔）</label>
+    <input type="text" id="b-style" placeholder="例：療癒、溫柔直白、不玄學、有點幽默、說出心聲">
+  </div>
+  <div class="card">
+    <div class="ctitle">內容聲音</div>
+    <label class="fl">你的說話語氣</label>
+    <textarea id="b-tone" placeholder="例：像閨蜜說話，不說教，不過度神秘，直接說重點，偶爾帶一點幽默" style="min-height:65px"></textarea>
+    <div class="fg2">
+      <div><label class="fl">避免出現的詞語</label><input type="text" id="b-avoid" placeholder="例：宇宙、能量、顯化、命中注定"></div>
+      <div><label class="fl">你常用的詞語或句型</label><input type="text" id="b-use" placeholder="例：你有沒有這種感覺、說真的、其實⋯"></div>
+    </div>
+    <label class="fl">你跟競品最不一樣的地方</label>
+    <input type="text" id="b-diff" placeholder="例：不神秘化、說人話、每次都帶實用的觀點、比較有溫度">
+  </div>
+  <div class="card">
+    <div class="ctitle">發布節奏</div>
+    <div class="fg3">
+      <div><label class="fl">每週發帖數</label><input type="number" id="b-freq" placeholder="3" min="1" max="14"></div>
+      <div><label class="fl">Reels 比例</label>
+        <select id="b-reels-ratio"><option value="50">Reels 50%</option><option value="60">Reels 60%</option><option value="70">Reels 70%</option><option value="30">Reels 30%</option><option value="100">全 Reels</option><option value="0">全輪播</option></select>
+      </div>
+      <div><label class="fl">主力分類</label>
+        <select id="b-main-cat"><option>感情</option><option>事業</option><option>教學</option><option>月運</option><option>療癒</option><option>自我成長</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">內容方向偏好</div>
+    <p style="font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:.85rem">勾選你目前想做的方向，AI 生成題目時只會往這些方向發想，不會建議其他類型</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:.65rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:3px;transition:border-color .15s" id="dir-lv1">
+        <input type="checkbox" id="dir-love" style="width:auto;margin:0;margin-top:3px;flex-shrink:0" onchange="updateDirStyle('dir-lv1',this.checked)">
+        <div><div style="font-size:13px;color:var(--ink2);margin-bottom:2px">💕 感情占卜</div><div style="font-size:11px;color:var(--ink4)">感情現況・對方心意・分合抉擇</div></div>
+      </label>
+      <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:.65rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:3px;transition:border-color .15s" id="dir-lv2">
+        <input type="checkbox" id="dir-career" style="width:auto;margin:0;margin-top:3px;flex-shrink:0" onchange="updateDirStyle('dir-lv2',this.checked)">
+        <div><div style="font-size:13px;color:var(--ink2);margin-bottom:2px">💼 事業財運</div><div style="font-size:11px;color:var(--ink4)">工作轉換・升職・財運走向</div></div>
+      </label>
+      <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:.65rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:3px;transition:border-color .15s" id="dir-lv3">
+        <input type="checkbox" id="dir-healing" style="width:auto;margin:0;margin-top:3px;flex-shrink:0" onchange="updateDirStyle('dir-lv3',this.checked)">
+        <div><div style="font-size:13px;color:var(--ink2);margin-bottom:2px">🌙 療癒月運</div><div style="font-size:11px;color:var(--ink4)">月亮週期・星座月運・療癒引導</div></div>
+      </label>
+      <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:.65rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:3px;transition:border-color .15s" id="dir-lv4">
+        <input type="checkbox" id="dir-growth" style="width:auto;margin:0;margin-top:3px;flex-shrink:0" onchange="updateDirStyle('dir-lv4',this.checked)">
+        <div><div style="font-size:13px;color:var(--ink2);margin-bottom:2px">🌱 自我成長</div><div style="font-size:11px;color:var(--ink4)">內在課題・人生方向・潛意識</div></div>
+      </label>
+    </div>
+    <div style="margin-top:.7rem;padding:.6rem .8rem;background:var(--redf);border:1px solid var(--redb);border-radius:3px;font-size:12px;color:rgba(220,160,160,.8)">
+      🚫 不生成：塔羅教學・牌義解說・占卜技法類內容（直到你重新開啟）
+    </div>
+  </div>
+  <button class="btn btn-gold" onclick="saveBrand()">✦ 儲存品牌設定</button>
+  <div id="brand-saved-hint" style="font-size:12px;color:var(--teal);margin-top:.6rem;display:none;font-style:italic">✓ 品牌設定已儲存，AI 生成將自動套用</div>
+</div>
+
+<!-- ── 靈感庫 ── -->
+<div class="panel" id="panel-ideas">
+  <div class="ph"><h2 class="ptitle">💡 靈感庫</h2><p class="psub">管理所有 Reels 與輪播題目，追蹤每個製作狀態</p></div>
+  <div class="card">
+    <div class="ctitle">新增題目</div>
+    <div class="ttabs">
+      <button class="ttab active-r" id="add-tab-r" onclick="setAddType('reels')">🎬 Reels</button>
+      <button class="ttab" id="add-tab-c" onclick="setAddType('carousel')">🖼 輪播貼文</button>
+    </div>
+    <input type="text" id="i-title" placeholder="輸入題目⋯">
+    <div class="fg2">
+      <div><label class="fl">分類</label>
+        <select id="i-cat"><option>感情</option><option>事業</option><option>財運</option><option>教學</option><option>月運</option><option>療癒</option><option>自我成長</option><option>其他</option></select>
+      </div>
+      <div><label class="fl">狀態</label>
+        <select id="i-status"><option value="pending">待製作</option><option value="draft">製作中</option><option value="done">已發布</option></select>
+      </div>
+    </div>
+    <textarea id="i-note" placeholder="備註、製作方向⋯" style="min-height:50px"></textarea>
+    <button class="btn btn-gold" onclick="addIdea()">＋ 加入靈感庫</button>
+  </div>
+  <div class="fpills" id="i-filters">
+    <button class="fp active" onclick="filtI(this,'all')">全部</button>
+    <button class="fp" onclick="filtI(this,'reels')">🎬 Reels</button>
+    <button class="fp" onclick="filtI(this,'carousel')">🖼 輪播</button>
+    <button class="fp" onclick="filtI(this,'pending')">待製作</button>
+    <button class="fp" onclick="filtI(this,'done')">已發布</button>
+  </div>
+  <div class="fpills" id="i-cat-filters" style="margin-top:-.3rem">
+    <button class="fp active" data-cat="" onclick="filtICat(this)">所有分類</button>
+    <button class="fp" data-cat="感情" onclick="filtICat(this)">💕 感情</button>
+    <button class="fp" data-cat="事業" onclick="filtICat(this)">💼 事業</button>
+    <button class="fp" data-cat="財運" onclick="filtICat(this)">💰 財運</button>
+    <button class="fp" data-cat="教學" onclick="filtICat(this)">📖 教學</button>
+    <button class="fp" data-cat="月運" onclick="filtICat(this)">🌙 月運</button>
+    <button class="fp" data-cat="療癒" onclick="filtICat(this)">🌿 療癒</button>
+    <button class="fp" data-cat="自我成長" onclick="filtICat(this)">🌱 自我成長</button>
+    <button class="fp" data-cat="其他" onclick="filtICat(this)">其他</button>
+  </div>
+  <div class="card"><div id="ilist"></div></div>
+</div>
+
+<!-- ── AI 生成題目 ── -->
+<div class="panel" id="panel-gen">
+  <div class="ph"><h2 class="ptitle">✦ AI 生成題目</h2><p class="psub">輸入方向，AI 按你的格式和品牌風格生成 Reels 與輪播題目</p></div>
+  <div class="card">
+    <div class="ctitle">🎬 Reels 題目生成</div>
+    <div class="fhint">
+      <strong>你的格式：</strong>句型A「最近⋯？」或「總覺得⋯？」（6–8字）・句型B「測你⋯」（8–11字）<br>
+      輸入大概方向 → AI 優化成你的格式，並套用品牌風格
+    </div>
+    <div class="dir-picker" id="r-dirpick">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">本次內容方向 <span style="color:var(--ink4);font-weight:400;text-transform:none;letter-spacing:0">（覆蓋品牌設定）</span></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="dp-btn active" data-dir="love" onclick="toggleDir(this,'r-dirpick')">💕 感情</button>
+        <button class="dp-btn active" data-dir="career" onclick="toggleDir(this,'r-dirpick')">💼 事業財運</button>
+        <button class="dp-btn active" data-dir="healing" onclick="toggleDir(this,'r-dirpick')">🌙 療癒月運</button>
+        <button class="dp-btn active" data-dir="growth" onclick="toggleDir(this,'r-dirpick')">🌱 自我成長</button>
+      </div>
+    </div>
+    <label class="fl">題目方向（粗略想法就好）</label>
+    <textarea id="r-dir" placeholder="例：想做關於感情猶豫不決&#10;例：對方到底有沒有喜歡你&#10;例：工作換了但不確定對不對" style="min-height:70px"></textarea>
+    <div class="fg2">
+      <div><label class="fl">分類</label>
+        <select id="r-cat"><option>感情</option><option>事業</option><option>財運</option><option>教學</option><option>月運</option><option>療癒</option><option>自我成長</option></select>
+      </div>
+      <div><label class="fl">數量</label>
+        <select id="r-n"><option value="5">5 個</option><option value="8" selected>8 個</option><option value="10">10 個</option></select>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-full" id="r-btn" onclick="genReels()">✦ 生成 Reels 題目</button>
+    <div id="r-out"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">🖼 輪播貼文題目生成</div>
+    <div class="dir-picker" id="c-dirpick">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">本次內容方向 <span style="color:var(--ink4);font-weight:400;text-transform:none;letter-spacing:0">（覆蓋品牌設定）</span></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="dp-btn active" data-dir="love" onclick="toggleDir(this,'c-dirpick')">💕 感情</button>
+        <button class="dp-btn active" data-dir="career" onclick="toggleDir(this,'c-dirpick')">💼 事業財運</button>
+        <button class="dp-btn active" data-dir="healing" onclick="toggleDir(this,'c-dirpick')">🌙 療癒月運</button>
+        <button class="dp-btn active" data-dir="growth" onclick="toggleDir(this,'c-dirpick')">🌱 自我成長</button>
+      </div>
+    </div>
+    <label class="fl">內容方向或主題</label>
+    <textarea id="c-dir" placeholder="例：想做逆位牌的完整教學&#10;例：塔羅初學者最常犯的誤解&#10;例：感情中的大阿爾克那解析" style="min-height:70px"></textarea>
+    <div class="fg2">
+      <div><label class="fl">分類</label>
+        <select id="c-cat"><option>感情</option><option>事業</option><option>財運</option><option>教學</option><option>月運</option><option>療癒</option><option>自我成長</option></select>
+      </div>
+      <div><label class="fl">數量</label>
+        <select id="c-n"><option value="5">5 個</option><option value="8" selected>8 個</option><option value="10">10 個</option></select>
+      </div>
+    </div>
+    <button class="btn btn-purple btn-full" id="c-btn" onclick="genCarousel()">✦ 生成輪播題目</button>
+    <div id="c-out"></div>
+  </div>
+
+  <!-- COMBO PACK -->
+  <div class="card">
+    <div class="ctitle">📦 一週組合包生成</div>
+    <p style="font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:.85rem">選一個主題，AI 一次生成完整一週的內容組合：暖身 Reels + 深度輪播 + 互動 Reels，直接可以排進月曆</p>
+    <label class="fl">主題或時間節點</label>
+    <input type="text" id="combo-theme" placeholder="例：金牛座季、七夕前兩週、水星逆行、感情迷茫期">
+    <div class="fg2">
+      <div><label class="fl">發布週期</label>
+        <select id="combo-days">
+          <option value="7">一週（3 篇）</option>
+          <option value="14">兩週（6 篇）</option>
+        </select>
+      </div>
+      <div><label class="fl">主軸分類</label>
+        <select id="combo-cat">
+          <option>感情</option><option>事業</option><option>財運</option>
+          <option>月運</option><option>療癒</option><option>自我成長</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-full" id="combo-btn" onclick="genCombo()">📦 生成本週組合包</button>
+    <div id="combo-out" style="margin-top:.9rem"></div>
+  </div>
+
+</div>
+
+<!-- ── 題目潤飾 ── -->
+<div class="panel" id="panel-polish">
+  <div class="ph"><h2 class="ptitle">✏️ 題目潤飾工具</h2><p class="psub">貼上粗稿標題，AI 給你三個符合品牌調性的優化版本</p></div>
+  <div class="card">
+    <div class="ctitle">輸入粗稿</div>
+    <div class="ttabs">
+      <button class="ttab active-r" id="pol-tab-r" onclick="setPolType('reels')">🎬 Reels 格式</button>
+      <button class="ttab" id="pol-tab-c" onclick="setPolType('carousel')">🖼 輪播格式</button>
+    </div>
+<div class="dir-picker" id="pol-dirpick">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">本次內容方向</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="dp-btn active" data-dir="love" onclick="toggleDir(this,'pol-dirpick')">💕 感情</button>
+        <button class="dp-btn active" data-dir="career" onclick="toggleDir(this,'pol-dirpick')">💼 事業財運</button>
+        <button class="dp-btn active" data-dir="healing" onclick="toggleDir(this,'pol-dirpick')">🌙 療癒月運</button>
+        <button class="dp-btn active" data-dir="growth" onclick="toggleDir(this,'pol-dirpick')">🌱 自我成長</button>
+      </div>
+    </div>
+        <label class="fl">你的粗稿題目（一個就好）</label>
+    <input type="text" id="pol-input" placeholder="例：感情方面最近很迷惘、用塔羅看看你的2025感情、測試一下你的感情運">
+    <label class="fl">你想要的感覺（可選）</label>
+    <input type="text" id="pol-vibe" placeholder="例：更有共鳴感、更吸引人點擊、更有懸念、更療癒">
+    <button class="btn btn-gold btn-full" id="pol-btn" onclick="runPolish()">✏️ 生成三個優化版本</button>
+  </div>
+  <div id="pol-out"></div>
+</div>
+
+<!-- ── 競品分析 ── -->
+<div class="panel" id="panel-compete">
+  <div class="ph"><h2 class="ptitle">🔍 競品分析</h2><p class="psub">貼上競品標題清單，AI 分析話題公式、找市場缺口、生成你的題目</p></div>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <div class="ctitle">新增競品</div>
+        <label class="fl">競品名稱</label>
+        <input type="text" id="cp-name" placeholder="例：月光塔羅">
+        <label class="fl">標題清單（每行一個，20–40 個最佳）</label>
+        <textarea id="cp-titles" placeholder="2025感情運勢完整解析&#10;逆位牌代表什麼？&#10;月亮牌的愛情含義&#10;如何解讀大阿爾克那&#10;⋯" style="min-height:130px"></textarea>
+        <!-- IG Guide -->
+        <button class="guide-toggle" onclick="toggleGuide()">
+          <span class="guide-arrow" id="g-arrow">▶</span>
+          怎麼快速取得競品 IG 標題？
+        </button>
+        <div class="guide-box" id="guide-box">
+          <div class="guide-step">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem"><span class="guide-num">1</span><span style="font-size:13px;color:var(--ink2);font-weight:500">電腦瀏覽器全選複製</span><span class="badge b-done" style="font-size:10px">最快</span></div>
+            <div style="font-size:12px;color:var(--ink3);line-height:1.9;padding-left:28px">
+              ① 電腦開啟競品 IG 頁面，滾到底讓貼文全部載入<br>
+              ② <kbd>Ctrl+A</kbd> 全選 → <kbd>Ctrl+C</kbd> 複製<br>
+              ③ 貼到記事本找出貼文標題，整理成每行一個貼進來
+            </div>
+          </div>
+          <div class="guide-step">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem"><span class="guide-num">2</span><span style="font-size:13px;color:var(--ink2);font-weight:500">丟給 ChatGPT 幫你整理</span></div>
+            <div style="font-size:12px;color:var(--ink3);line-height:1.9;padding-left:28px">
+              ① 全選複製 IG 頁面內容<br>
+              ② 貼給 ChatGPT 說：「幫我找出所有貼文標題，每行一個，不加編號」<br>
+              ③ 把整理好的清單貼進來
+            </div>
+          </div>
+          <div class="guide-step">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem"><span class="guide-num">3</span><span style="font-size:13px;color:var(--ink2);font-weight:500">手機逐篇複製</span></div>
+            <div style="font-size:12px;color:var(--ink3);line-height:1.9;padding-left:28px">
+              ① 手機點進每則貼文，複製第一行說明文字<br>
+              ② 貼入備忘錄，每個標題一行，完成後貼進來
+            </div>
+          </div>
+          <div style="padding:.6rem .8rem;background:var(--tealf);border:1px solid var(--tealb);border-radius:2px;font-size:11px;color:var(--teal);line-height:1.7">
+            💡 收集 20–30 個標題分析最準確，建議每個月更新一次追蹤變化
+          </div>
+        </div>
+        <button class="btn btn-gold btn-full" onclick="addComp()">＋ 加入並 AI 分析</button>
+      </div>
+      <div class="card">
+        <div class="ctitle">已追蹤 <span id="comp-count" style="color:var(--gold2)">0</span> 個競品</div>
+        <div id="clist-mini"></div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+        <h3 id="ai-comp-title" style="font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--ink2)">選擇競品查看分析</h3>
+        <button class="btn btn-outline btn-sm" id="reanalyze-btn" style="display:none" onclick="runCompAI()">↺ 重新分析</button>
+      </div>
+      <div class="prog-bar" id="ai-prog" style="display:none"><div class="prog-bar-f" id="ai-prog-f"></div></div>
+      <div class="ai-result" id="ai-result"><div class="ai-empty">選擇競品開始分析<br><span style="font-size:12px;opacity:.6">AI 自動分析話題公式・找市場缺口<br>分別生成 Reels 和輪播題目</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 觀眾問題 ── -->
+<div class="panel" id="panel-audience">
+  <div class="ph"><h2 class="ptitle">💬 觀眾問題收集</h2><p class="psub">記錄粉絲留言，一鍵生成 Reels 腳本大綱或輪播題目</p></div>
+  <div class="card">
+    <div class="ctitle">記錄新問題</div>
+    <textarea id="a-q" placeholder="把觀眾的留言或私訊貼進來⋯" style="min-height:70px"></textarea>
+    <div class="fg2">
+      <div><label class="fl">來源</label>
+        <select id="a-src"><option value="ig-comment">IG 留言</option><option value="ig-dm">IG 私訊</option><option value="blog">部落格留言</option><option value="line">LINE</option><option value="other">其他</option></select>
+      </div>
+      <div><label class="fl">熱度</label>
+        <select id="a-heat"><option value="high">高（常被問）</option><option value="med">中（偶爾）</option><option value="low">低（單次）</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="addAud()">＋ 記錄問題</button>
+      <button class="btn btn-outline" id="script-btn" onclick="genScript()">✦ 生成 Reels 腳本大綱</button>
+      <button class="btn btn-purple" onclick="audToIdea('carousel')">→ 輪播題目</button>
+    </div>
+  </div>
+  <div id="script-out"></div>
+  <div id="alist"></div>
+</div>
+
+<!-- ── 月曆排程 ── -->
+<div class="panel" id="panel-calendar">
+  <div class="ph"><h2 class="ptitle">📅 月曆排程</h2><p class="psub">點日期排程或從靈感庫拖曳 · 點題目標記已發布 · AI 一鍵排整個月</p></div>
+  <div class="cal-wstat">
+    <div class="cwbox"><div class="cwnum" id="cw-total">0</div><div class="cwlbl">本月已排</div></div>
+    <div class="cwbox"><div class="cwnum" id="cw-r">0</div><div class="cwlbl">Reels</div></div>
+    <div class="cwbox"><div class="cwnum" id="cw-c">0</div><div class="cwlbl">輪播</div></div>
+    <div class="cwbox"><div class="cwnum" id="cw-done">0</div><div class="cwlbl">已發布</div></div>
+  </div>
+  <div class="cal-nav">
+    <button class="btn btn-ghost btn-sm" onclick="calMove(-1)">← 上個月</button>
+    <div class="cal-month" id="cal-lbl"></div>
+    <button class="btn btn-ghost btn-sm" onclick="calMove(1)">下個月 →</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:.9rem;flex-wrap:wrap">
+    <button class="btn btn-outline btn-sm" id="ai-sched-btn" onclick="genSchedule()">✦ AI 幫我排這個月</button>
+    <span style="font-size:12px;color:var(--ink4);align-self:center;font-style:italic">根據品牌設定和靈感庫自動建議發布計畫</span>
+  </div>
+  <div id="ai-sched-out"></div>
+  <div class="cal-grid" id="cal-grid">
+    <div class="cal-dow">日</div><div class="cal-dow">一</div><div class="cal-dow">二</div>
+    <div class="cal-dow">三</div><div class="cal-dow">四</div><div class="cal-dow">五</div><div class="cal-dow">六</div>
+  </div>
+  <div style="margin-top:.8rem;font-size:11px;color:var(--ink4);font-style:italic;text-align:center">點日期新增 · 拖曳移動日期 · 點題目切換已發布狀態</div>
+</div>
+
+
+<!-- ── 內容數據庫 ── -->
+<div class="panel" id="panel-analytics">
+  <div class="ph"><h2 class="ptitle">📈 內容數據庫</h2><p class="psub">記錄每篇貼文的數據，AI 分析你的受眾最愛什麼</p></div>
+
+  <!-- Add post form -->
+  <div class="card">
+    <div class="ctitle">新增 / 匯入貼文數據</div>
+    <div class="fg2">
+      <div><label class="fl">貼文標題</label><input type="text" id="ap-title" placeholder="例：最近總覺得感情走不下去？"></div>
+      <div><label class="fl">發布日期</label><input type="text" id="ap-date" placeholder="例：2025-03-15"></div>
+    </div>
+    <div class="fg2">
+      <div>
+        <label class="fl">類型</label>
+        <select id="ap-type"><option value="reels">🎬 Reels</option><option value="carousel">🖼 輪播</option></select>
+      </div>
+      <div>
+        <label class="fl">分類</label>
+        <select id="ap-cat"><option>感情</option><option>事業</option><option>財運</option><option>教學</option><option>月運</option><option>療癒</option><option>自我成長</option><option>其他</option></select>
+      </div>
+    </div>
+    <div class="fg3">
+      <div><label class="fl">👍 按讚數</label><input type="number" id="ap-likes" placeholder="0" min="0"></div>
+      <div><label class="fl">🔖 收藏數</label><input type="number" id="ap-saves" placeholder="0" min="0"></div>
+      <div><label class="fl">💬 留言數</label><input type="number" id="ap-comments" placeholder="0" min="0"></div>
+    </div>
+    <div class="fg2">
+      <div><label class="fl">↗️ 分享數</label><input type="number" id="ap-shares" placeholder="0" min="0"></div>
+      <div><label class="fl">👁 觸及人數（可選）</label><input type="number" id="ap-reach" placeholder="0" min="0"></div>
+    </div>
+    <div class="fg2">
+      <div><label class="fl">📅 帶來預約人數</label><input type="number" id="ap-bookings" placeholder="0" min="0"></div>
+      <div><label class="fl">🔗 IG 貼文連結（可選）</label><input type="text" id="ap-iglink" placeholder="https://www.instagram.com/p/..."></div>
+    </div>
+    <div>
+      <label class="fl">發布後感覺</label>
+      <div class="feel-chips" id="ap-feel-chips">
+        <button class="feel-chip" data-feel="fire" onclick="pickFeel(this,'ap-feel-chips')">🔥 超出預期</button>
+        <button class="feel-chip" data-feel="good" onclick="pickFeel(this,'ap-feel-chips')">👍 還不錯</button>
+        <button class="feel-chip" data-feel="ok" onclick="pickFeel(this,'ap-feel-chips')">😐 普普</button>
+        <button class="feel-chip" data-feel="dm" onclick="pickFeel(this,'ap-feel-chips')">💬 數字差但私訊多</button>
+      </div>
+    </div>
+    <label class="fl">實際感受備註（可選）</label>
+    <input type="text" id="ap-feel-note" placeholder="例：留言都在問是否接受預約、這個方向觀眾很有感覺">
+    <button class="btn btn-gold" onclick="addPost()">＋ 加入數據庫</button>
+  </div>
+
+  <!-- AI Analysis -->
+  <div class="card">
+    <div class="ctitle">AI 受眾分析</div>
+    <div id="analytics-summary">
+      <div style="text-align:center;padding:1.5rem;color:var(--ink4);font-style:italic;font-size:13px">新增至少 3 篇貼文數據後，AI 幫你分析受眾喜好</div>
+    </div>
+    <button class="btn btn-gold btn-full" id="analyze-btn" onclick="runAnalytics()" style="margin-top:.6rem">✦ AI 分析我的受眾</button>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">🔍 內容缺口偵測</div>
+    <div class="fg2" style="margin-bottom:.7rem">
+      <div><label class="fl">超過幾天視為缺口</label>
+        <select id="gap-threshold"><option value="7">7 天</option><option value="14" selected>14 天</option><option value="21">21 天</option><option value="30">30 天</option></select>
+      </div>
+    </div>
+    <div id="gap-out"><div style="font-size:13px;color:var(--ink4);font-style:italic">新增貼文後自動偵測</div></div>
+    <button class="btn btn-out btn-sm" style="margin-top:.7rem" onclick="runGapDetection()">偵測缺口</button>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">🔄 內容再利用建議</div>
+    <label class="fl">選一篇舊貼文</label>
+    <select id="reuse-pick" style="margin-bottom:9px"><option value="">— 選擇貼文 —</option></select>
+    <button class="btn btn-out btn-sm" id="reuse-btn" onclick="genReuse()">✦ AI 建議新角度再發</button>
+    <div id="reuse-out" style="margin-top:.8rem"></div>
+  </div>
+
+  <!-- Post list -->
+  <div class="fpills" id="ap-filters">
+    <button class="fp active" onclick="filtAP(this,'all')">全部</button>
+    <button class="fp" onclick="filtAP(this,'reels')">🎬 Reels</button>
+    <button class="fp" onclick="filtAP(this,'carousel')">🖼 輪播</button>
+  </div>
+  <div class="card"><div id="post-list"></div></div>
+</div>
+
+<!-- ── 顧客回饋 ── -->
+<div class="panel" id="panel-feedback">
+  <div class="ph"><h2 class="ptitle">💌 顧客回饋分析</h2><p class="psub">貼入觀眾留言或私訊，AI 找出情緒共鳴與靈感方向</p></div>
+  <div class="card">
+    <div class="ctitle">新增回饋</div>
+    <label class="fl">回饋內容（可一次貼多則，用空行隔開）</label>
+    <textarea id="fb-input" placeholder="老師謝謝你，那個牌陣說到我心坎裡了，我最近真的很迷茫不知道要怎麼選擇…
+
+我沒想到塔羅可以說得這麼準，感覺被看見了，我還以為我是不是想太多
+
+昨天看了你的感情占卜影片，反覆看了三次，說的就是我現在的狀況" style="min-height:110px"></textarea>
+    <div class="fg2">
+      <div><label class="fl">來源</label>
+        <select id="fb-src"><option value="ig-comment">IG 留言</option><option value="ig-dm">IG 私訊</option><option value="line">LINE</option><option value="email">Email / 其他</option></select>
+      </div>
+      <div><label class="fl">對應貼文分類</label>
+        <select id="fb-cat"><option>感情</option><option>事業</option><option>財運</option><option>教學</option><option>月運</option><option>療癒</option><option>自我成長</option><option>不確定</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-gold" onclick="addFeedback()">＋ 儲存回饋</button>
+      <button class="btn btn-outline" id="fb-analyze-btn" onclick="analyzeFeedback()">✦ AI 分析所有回饋</button>
+    </div>
+  </div>
+
+  <div id="fb-analysis-out"></div>
+
+  <div id="fb-list"></div>
+</div>
+
+<!-- ── 玄學熱點 ── -->
+<div class="panel" id="panel-hotspot">
+  <div class="ph"><h2 class="ptitle">🔮 玄學熱點發想</h2><p class="psub">節氣 · 月相 · 星座 + 時事話題 → AI 生成大眾占卜題目</p></div>
+  <div class="hot-layout">
+    <!-- LEFT: Built-in calendar -->
+    <div>
+      <div class="card">
+        <div class="ctitle">📅 玄學日曆</div>
+        <div class="fg2" style="margin-bottom:.7rem">
+          <div>
+            <label class="fl">月份</label>
+            <select id="hot-month" onchange="renderHotCal()">
+              <option value="0">一月</option><option value="1">二月</option><option value="2">三月</option>
+              <option value="3">四月</option><option value="4">五月</option><option value="5">六月</option>
+              <option value="6">七月</option><option value="7">八月</option><option value="8">九月</option>
+              <option value="9">十月</option><option value="10">十一月</option><option value="11">十二月</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl">年份</label>
+            <select id="hot-year" onchange="renderHotCal()">
+              <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option><option value="2028">2028</option>
+            </select>
+          </div>
+        </div>
+        <div id="hot-cal-list" style="max-height:340px;overflow-y:auto"></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">➕ 自訂玄學事件</div>
+        <div class="fg2">
+          <div><label class="fl">日期（YYYY-MM-DD）</label><input type="text" id="ce-date" placeholder="例：2027-02-05"></div>
+          <div><label class="fl">事件名稱</label><input type="text" id="ce-name" placeholder="例：農曆新年"></div>
+        </div>
+        <div class="fg2">
+          <div><label class="fl">類型</label>
+            <select id="ce-type"><option value="solar">節氣/節日</option><option value="lunar">月相</option><option value="astro">星象</option><option value="custom">自訂</option></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:9px">
+            <button class="btn btn-out btn-sm btn-full" onclick="addCustomEvent()">＋ 新增</button>
+          </div>
+        </div>
+        <div style="margin-bottom:.6rem">
+          <select id="ai-year-select" style="margin-bottom:6px">
+            <option value="2026">2026 年</option><option value="2027">2027 年</option><option value="2028">2028 年</option>
+          </select>
+          <button class="btn btn-gold btn-full btn-sm" id="ai-year-btn" onclick="genYearCalendar()">✦ AI 生成整年玄學日曆</button>
+        </div>
+        <div id="custom-events-list" style="max-height:160px;overflow-y:auto"></div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle">🔥 手動加入時事熱點</div>
+        <label class="fl">當下討論的話題（每行一個）</label>
+        <textarea id="hot-topics-input" placeholder="例：雙魚座逆行&#10;例：農曆鬼月開始&#10;例：最近很多人在討論前任突然聯絡&#10;例：職場換工作潮" style="min-height:80px"></textarea>
+        <button class="btn btn-outline btn-full btn-sm" onclick="addHotTopics()">＋ 加入話題清單</button>
+        <div id="hot-chips" style="margin-top:.7rem;display:flex;flex-wrap:wrap;gap:0"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Generate -->
+    <div>
+      <div class="card">
+        <div class="ctitle">✦ 選擇發想素材</div>
+        <div style="margin-bottom:.7rem">
+          <div class="fl" style="margin-bottom:.5rem">從日曆選一個節點</div>
+          <select id="hot-cal-pick" style="margin-bottom:0">
+            <option value="">— 選擇日曆事件 —</option>
+          </select>
+        </div>
+        <div style="margin-bottom:.85rem">
+          <div class="fl" style="margin-bottom:.5rem">從話題清單選（點下方標籤）</div>
+          <div id="hot-chips-pick" style="display:flex;flex-wrap:wrap;gap:0;min-height:32px;padding:.3rem;background:var(--bg2);border:1px solid var(--ink4);border-radius:2px">
+            <span style="font-size:12px;color:var(--ink4);font-style:italic;align-self:center">先在左側加入話題</span>
+          </div>
+        </div>
+<div class="dir-picker" id="hot-dirpick">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">本次內容方向</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="dp-btn active" data-dir="love" onclick="toggleDir(this,'hot-dirpick')">💕 感情</button>
+            <button class="dp-btn active" data-dir="career" onclick="toggleDir(this,'hot-dirpick')">💼 事業財運</button>
+            <button class="dp-btn active" data-dir="healing" onclick="toggleDir(this,'hot-dirpick')">🌙 療癒月運</button>
+            <button class="dp-btn active" data-dir="growth" onclick="toggleDir(this,'hot-dirpick')">🌱 自我成長</button>
+          </div>
+        </div>
+                <div class="fg2">
+          <div><label class="fl">生成類型</label>
+            <select id="hot-gen-type"><option value="both">Reels + 輪播各 3 個</option><option value="reels">只要 Reels（6 個）</option><option value="carousel">只要輪播（6 個）</option></select>
+          </div>
+          <div><label class="fl">分類</label>
+            <select id="hot-cat"><option>感情</option><option>事業</option><option>財運</option><option>月運</option><option>療癒</option><option>自我成長</option><option>其他</option></select>
+          </div>
+        </div>
+        <button class="btn btn-gold btn-full" id="hot-gen-btn" onclick="genHotspot()">🔮 AI 生成大眾占卜題目</button>
+      </div>
+      <div id="hot-out"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- panel-script -->
+<div class="panel" id="panel-script">
+  <div class="ph"><h2 class="ptitle">📝 腳本工具</h2><p class="psub">完整 Reels 腳本 + IG 文字下欄，拍攝前一次到位</p></div>
+  <div class="card">
+    <div class="ctitle">🎬 完整 Reels 腳本生成</div>
+    <label class="fl">題目標題</label>
+    <input type="text" id="sc-title" placeholder="例：最近總覺得感情走不下去？">
+    <label class="fl">核心塔羅訊息（可選）</label>
+    <input type="text" id="sc-message" placeholder="例：猶豫不決的背後是對方還是你自己的問題">
+    <div class="fg2">
+      <div><label class="fl">影片長度</label>
+        <select id="sc-dur"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option></select>
+      </div>
+      <div><label class="fl">說話風格</label>
+        <select id="sc-style"><option value="direct">直白說話型</option><option value="story">說故事型</option><option value="quiz">互動測驗型</option><option value="teaching">教學解說型</option></select>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-full" id="sc-btn" onclick="genFullScript()">📝 生成完整腳本</button>
+  </div>
+  <div id="script-full-out"></div>
+  <div class="card" id="caption-card" style="display:none">
+    <div class="ctitle">🎤 文字下欄生成</div>
+    <div class="fg2">
+      <div><label class="fl">風格</label>
+        <select id="cap-style"><option value="casual">輕鬆口語</option><option value="mysterious">神秘感</option><option value="warm">溫暖療癒</option><option value="direct">直白有力</option></select>
+      </div>
+      <div><label class="fl">Hashtag 數量</label>
+        <select id="cap-hash"><option value="10">10 個</option><option value="15" selected>15 個</option><option value="20">20 個</option><option value="0">不加</option></select>
+      </div>
+    </div>
+    <button class="btn btn-out btn-full" id="cap-btn" onclick="genCaption()">🎤 生成文字下欄</button>
+    <div id="caption-out" style="margin-top:.8rem"></div>
+  </div>
+</div>
+
+<!-- panel-quarterly -->
+<div class="panel" id="panel-quarterly">
+  <div class="ph"><h2 class="ptitle">🎯 季度內容策略</h2><p class="psub">AI 整合數據、品牌、競品、回饋，生成完整策略報告</p></div>
+  <div class="card">
+    <div class="ctitle">生成季度策略</div>
+    <div class="fg2">
+      <div><label class="fl">目標季度</label>
+        <select id="q-quarter">
+          <option>Q1 2026（1–3月）</option><option>Q2 2026（4–6月）</option>
+          <option>Q3 2026（7–9月）</option><option>Q4 2026（10–12月）</option>
+          <option>Q1 2027（1–3月）</option><option>Q2 2027（4–6月）</option>
+        </select>
+      </div>
+      <div><label class="fl">策略重點</label>
+        <select id="q-focus">
+          <option value="growth">擴大觸及 / 漲粉</option><option value="conversion">提高諮詢轉換</option>
+          <option value="brand">強化品牌定位</option><option value="balanced">均衡發展</option>
+        </select>
+      </div>
+    </div>
+    <label class="fl">這季特別想做到的事（可選）</label>
+    <input type="text" id="q-goal" placeholder="例：突破 1 萬粉、推出付費課程">
+    <button class="btn btn-gold btn-full" id="q-btn" onclick="genQuarterly()">🎯 生成季度策略報告</button>
+  </div>
+  <div id="quarterly-out"></div>
+</div>
+
+<!-- ── 統計 ── -->
+<div class="panel" id="panel-stats">
+  <div class="ph"><h2 class="ptitle">📊 統計總覽</h2><p class="psub">你的創作庫現況與發布進度</p></div>
+  <div class="sgrid">
+    <div class="sbox"><div class="snum" id="s-r">0</div><div class="slbl">Reels 題目</div></div>
+    <div class="sbox"><div class="snum" id="s-c">0</div><div class="slbl">輪播題目</div></div>
+    <div class="sbox"><div class="snum" id="s-done">0</div><div class="slbl">已發布</div></div>
+    <div class="sbox"><div class="snum" id="s-aud">0</div><div class="slbl">觀眾問題</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">本週發布進度</div>
+    <div id="freq-prog"></div>
+  </div>
+  <div class="card"><div class="ctitle">分類分佈</div><div id="cat-bars"></div></div>
+  <div class="card"><div class="ctitle">來源分佈</div><div id="src-bars"></div></div>
+</div>
+
+</main>
+</div>
+
+<!-- ── DAY MODAL ── -->
+<div class="modal-bg" id="day-modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.25rem">
+      <div class="modal-h" id="modal-h"></div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-sub" id="modal-sub"></div>
+    <div id="modal-existing"></div>
+    <div style="height:.5px;background:var(--border);margin:.85rem 0"></div>
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.6rem">從靈感庫選題目</div>
+    <div class="ttabs" style="margin-bottom:7px">
+      <button class="ttab active-a" id="pk-all" onclick="setPick('all')">全部</button>
+      <button class="ttab" id="pk-r" onclick="setPick('reels')">🎬 Reels</button>
+      <button class="ttab" id="pk-c" onclick="setPick('carousel')">🖼 輪播</button>
+    </div>
+    <input type="text" id="pk-search" placeholder="搜尋靈感庫⋯" oninput="renderPicker()" style="margin-bottom:7px">
+    <div id="idea-picker" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:3px"></div>
+    <div style="height:.5px;background:var(--border);margin:.85rem 0"></div>
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.6rem">或直接輸入新題目</div>
+    <div class="fg2" style="margin-bottom:7px">
+      <input type="text" id="modal-title" placeholder="題目標題" style="margin-bottom:0">
+      <select id="modal-type" style="margin-bottom:0"><option value="reels">🎬 Reels</option><option value="carousel">🖼 輪播</option></select>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="addToDay()">＋ 加入這天</button>
+  </div>
+</div>
+
+
+<!-- QUICK CAPTURE -->
+<button class="qc-fab" onclick="toggleQC()" title="快速捕捉靈感">＋</button>
+<div class="qc-modal" id="qc-modal">
+  <div style="font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:.7rem">✦ 快速捕捉靈感</div>
+  <textarea id="qc-text" placeholder="想到什麼就打下來⋯" style="min-height:70px;margin-bottom:7px"></textarea>
+  <div class="fg2" style="margin-bottom:8px">
+    <div>
+      <select id="qc-type" style="margin-bottom:0"><option value="reels">🎬 Reels</option><option value="carousel">🖼 輪播</option></select>
+    </div>
+    <div>
+      <select id="qc-cat" style="margin-bottom:0">
+        <option>感情</option><option>事業</option><option>財運</option>
+        <option>教學</option><option>月運</option><option>療癒</option><option>自我成長</option><option>其他</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex;gap:7px">
+    <button class="btn btn-gold" style="flex:1" onclick="saveQC()">存入靈感庫</button>
+    <button class="btn btn-ghost" onclick="toggleQC()">取消</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const LKEY = 'tarot_studio_v6';
+let D = { brand:{}, ideas:[], competitors:[], audience:[], schedule:{}, aiCache:{}, posts:[], feedbacks:[], customEvents:[] };
+let addType = 'reels';
+let polType = 'reels';
+let pickFilt = 'all';
+let curFilt = 'all';
+let curCatFilt = '';
+let curComp = null;
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let modalDate = null;
+let dragInfo = null;
+let saveTimer = null;
+
+// ══════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════
+function persist() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    setSaving(true);
+    try { localStorage.setItem(LKEY, JSON.stringify(D)); } catch(e) {}
+    setTimeout(() => setSaving(false), 600);
+  }, 500);
+}
+
+function hydrate() {
+  try {
+    const raw = localStorage.getItem(LKEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      D.brand = p.brand || {};
+      D.ideas = p.ideas || [];
+      D.competitors = p.competitors || [];
+      D.audience = p.audience || [];
+      D.schedule = p.schedule || {};
+      D.aiCache = p.aiCache || {};
+      D.posts = p.posts || [];
+      D.feedbacks = p.feedbacks || [];
+      D.customEvents = p.customEvents || [];
+    }
+  } catch(e) {}
+}
+
+function setSaving(on) {
+  const d = document.getElementById('cdot'), l = document.getElementById('slbl');
+  if (d) d.className = 'cdot' + (on ? ' saving' : '');
+  if (l) l.textContent = on ? '儲存中⋯' : '已儲存';
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = `tarot-studio-${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(url); toast('✦ 備份已匯出');
+}
+
+function importJSON(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      D.brand = p.brand || {}; D.ideas = p.ideas || []; D.competitors = p.competitors || [];
+      D.audience = p.audience || []; D.schedule = p.schedule || {}; D.aiCache = p.aiCache || {};
+      persist(); renderAll(); loadBrandForm(); toast('✦ 備份已匯入');
+    } catch(err) { toast('匯入失敗，請確認 JSON 格式'); }
+  };
+  r.readAsText(file);
+}
+
+// ══════════════════════════════════════
+// NAV
+// ══════════════════════════════════════
+function go(name) {
+  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.si').forEach(function(b) { b.classList.remove('active'); });
+  const panel = document.getElementById('panel-' + name);
+  const navBtn = document.getElementById('n-' + name);
+  if (panel) panel.classList.add('active');
+  if (navBtn) navBtn.classList.add('active');
+  if (name === 'stats') renderStats();
+  if (name === 'calendar') renderCalendar();
+  if (name === 'gen') { syncPickerToBrand('r-dirpick'); syncPickerToBrand('c-dirpick'); }
+  if (name === 'polish') { syncPickerToBrand('pol-dirpick'); }
+  if (name === 'hotspot') { syncPickerToBrand('hot-dirpick'); const now=new Date(); const ms=document.getElementById('hot-month'); const ys=document.getElementById('hot-year'); if(ms) ms.value=now.getMonth(); if(ys) ys.value=String(now.getFullYear()); renderHotCal(); renderHotChips(); renderCustomEvents(); }
+  if (name === 'analytics') { renderReusePicker(); runGapDetection(); }
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+let toastT;
+function toast(m) {
+  const el = document.getElementById('toast');
+  el.textContent = m; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fd(ts) { const d = new Date(ts); return `${d.getMonth()+1}/${d.getDate()}`; }
+function gid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
+function parseTags(s) { return (s||'').split(/[,，、]/).map(t=>t.trim()).filter(Boolean); }
+function updateBadges() {
+  document.getElementById('b-ideas').textContent = D.ideas.length;
+  document.getElementById('b-compete').textContent = D.competitors.length;
+  document.getElementById('b-aud').textContent = D.audience.length;
+}
+function typeBadge(t) {
+  return t === 'reels' ? '<span class="badge b-r">🎬 Reels</span>' : '<span class="badge b-c">🖼 輪播</span>';
+}
+function brandCtx() {
+  const b = D.brand;
+  if (!b.name) return '';
+  const dirMap = {love:'感情占卜', career:'事業財運', healing:'療癒月運', growth:'自我成長'};
+  const dirs = b.directions
+    ? Object.entries(b.directions).filter(function(e){ return e[1]; }).map(function(e){ return dirMap[e[0]] || e[0]; })
+    : [];
+  const dirNote = dirs.length
+    ? '\n目前內容方向（只生成這些，不要建議教學或技法類）：' + dirs.join('、')
+    : '';
+  return '\n品牌名稱：' + (b.name||'')
+    + '\n目標受眾：' + (b.audience||'')
+    + '\n品牌風格：' + (b.style||'')
+    + '\n語氣：' + (b.tone||'')
+    + '\n避免詞語：' + (b.avoid||'')
+    + '\n常用詞語：' + (b.use||'')
+    + '\n與競品差異：' + (b.diff||'')
+    + dirNote
+    + '\n絕對不要生成：塔羅教學・牌義解說・占卜技法・開牌教程等教學類內容';
+}
+
+function updateDirStyle(labelId, checked) {
+  const el = document.getElementById(labelId);
+  if (!el) return;
+  el.style.cssText = 'display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:.65rem .8rem;border-radius:3px;transition:border-color .15s;background:' + (checked ? 'var(--goldf)' : 'var(--bg2)') + ';border:1px solid ' + (checked ? 'var(--goldb)' : 'var(--border)') + ';';
+}
+
+// ═══════════════════════════════════
+// DIRECTION PICKER
+// ═══════════════════════════════════
+function toggleDir(btn, pickerId) {
+  btn.classList.toggle('active');
+}
+
+function getPickerDirs(pickerId) {
+  // Returns active directions from a picker as a string for AI prompt
+  // Falls back to brand settings if no picker found
+  const picker = document.getElementById(pickerId);
+  const dirMap = {love:'感情占卜', career:'事業財運', healing:'療癒月運', growth:'自我成長'};
+  if (picker) {
+    const active = Array.from(picker.querySelectorAll('.dp-btn.active')).map(function(b){
+      return dirMap[b.dataset.dir] || b.dataset.dir;
+    });
+    if (active.length === 0) return '（使用者未選擇方向，請根據題目發揮）';
+    if (active.length === 4) return ''; // All selected = no restriction needed
+    return '本次只生成這些方向的題目：' + active.join('、') + '。不要生成教學或技法類內容。';
+  }
+  return '';
+}
+
+function syncPickerToBrand(pickerId) {
+  // Sync picker initial state to brand direction settings
+  const picker = document.getElementById(pickerId);
+  if (!picker || !D.brand.directions) return;
+  const dirMap = {love:'love', career:'career', healing:'healing', growth:'growth'};
+  picker.querySelectorAll('.dp-btn').forEach(function(btn) {
+    const key = btn.dataset.dir;
+    const isActive = D.brand.directions[key] !== false;
+    btn.classList.toggle('active', isActive);
+  });
+}
+
+// ══════════════════════════════════════
+// BRAND
+// ══════════════════════════════════════
+function saveBrand() {
+  const gc = function(id){ const e=document.getElementById(id); return e ? e.checked : true; };
+  D.brand = {
+    name: document.getElementById('b-name').value.trim(),
+    platform: document.getElementById('b-platform').value,
+    audience: document.getElementById('b-audience').value.trim(),
+    style: document.getElementById('b-style').value.trim(),
+    tone: document.getElementById('b-tone').value.trim(),
+    avoid: document.getElementById('b-avoid').value.trim(),
+    use: document.getElementById('b-use').value.trim(),
+    diff: document.getElementById('b-diff').value.trim(),
+    freq: parseInt(document.getElementById('b-freq').value) || 3,
+    reelsRatio: parseInt(document.getElementById('b-reels-ratio').value) || 50,
+    mainCat: document.getElementById('b-main-cat').value,
+    directions: {
+      love: gc('dir-love'),
+      career: gc('dir-career'),
+      healing: gc('dir-healing'),
+      growth: gc('dir-growth')
+    }
+  };
+  persist();
+  document.getElementById('brand-saved-hint').style.display = 'block';
+  toast('✦ 品牌設定已儲存');
+}
+
+function loadBrandForm() {
+  const b = D.brand;
+  const set = function(id, val) { const el = document.getElementById(id); if (el && val) el.value = val; };
+  set('b-name', b.name); set('b-platform', b.platform); set('b-audience', b.audience);
+  set('b-style', b.style); set('b-tone', b.tone); set('b-avoid', b.avoid);
+  set('b-use', b.use); set('b-diff', b.diff); set('b-freq', b.freq);
+  set('b-reels-ratio', b.reelsRatio); set('b-main-cat', b.mainCat);
+  if (b.name) document.getElementById('brand-saved-hint').style.display = 'block';
+  // Restore direction checkboxes
+  if (b.directions) {
+    ['love','career','healing','growth'].forEach(function(k, idx) {
+      const cb = document.getElementById('dir-' + k);
+      const lv = document.getElementById('dir-lv' + (idx+1));
+      if (cb) {
+        cb.checked = b.directions[k] !== false;
+        if (lv) updateDirStyle(lv.id, cb.checked);
+      }
+    });
+  }
+}
+
+// ══════════════════════════════════════
+// IDEAS
+// ══════════════════════════════════════
+function setAddType(t) {
+  addType = t;
+  document.getElementById('add-tab-r').className = 'ttab' + (t==='reels' ? ' active-r' : '');
+  document.getElementById('add-tab-c').className = 'ttab' + (t==='carousel' ? ' active-c' : '');
+  document.getElementById('i-title').placeholder = t === 'reels' ? '例：最近總覺得感情走不下去？' : '例：塔羅初學者最常犯的 5 個錯誤';
+}
+
+function addIdea(data) {
+  const title = (data?.title || document.getElementById('i-title').value).trim();
+  if (!title && !data) { toast('請輸入題目標題'); return; }
+  D.ideas.unshift({ id:gid(), title, type:data?.type||addType,
+    category:data?.category||document.getElementById('i-cat').value,
+    status:data?.status||'pending', source:data?.source||'手動新增',
+    note:data?.note||document.getElementById('i-note').value.trim(), created:Date.now() });
+  if (!data) { document.getElementById('i-title').value = ''; document.getElementById('i-note').value = ''; }
+  persist(); renderIdeas(); updateBadges();
+  if (!data) toast('✦ 已加入靈感庫');
+}
+
+function delIdea(id) {
+  if (!confirm('確定刪除？')) return;
+  D.ideas = D.ideas.filter(i => i.id !== id);
+  persist(); renderIdeas(); updateBadges();
+}
+
+function updStatus(id, s) {
+  const it = D.ideas.find(i => i.id === id);
+  if (it) { it.status = s; persist(); renderIdeas(); }
+}
+
+function filtI(btn, val) {
+  document.querySelectorAll('#i-filters .fp').forEach(b => b.classList.remove('active', 'active-p'));
+  btn.classList.add('active'); curFilt = val; renderIdeas();
+}
+
+function filtICat(btn) {
+  document.querySelectorAll('#i-cat-filters .fp').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  curCatFilt = btn.dataset.cat || '';
+  renderIdeas();
+}
+
+function renderIdeas() {
+  let items = [...D.ideas];
+  if (curFilt === 'reels') items = items.filter(i => i.type === 'reels');
+  else if (curFilt === 'carousel') items = items.filter(i => i.type === 'carousel');
+  else if (curFilt === 'pending') items = items.filter(i => i.status === 'pending');
+  else if (curFilt === 'done') items = items.filter(i => i.status === 'done');
+  if (curCatFilt) items = items.filter(i => i.category === curCatFilt);
+  const el = document.getElementById('ilist');
+  if (!items.length) { el.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--ink4);font-style:italic">還沒有題目</div>'; return; }
+  el.innerHTML = items.map(it => `
+    <div class="iitem">
+      <div class="inum">${fd(it.created)}</div>
+      <div class="ibody">
+        <div class="itxt">${esc(it.title)}</div>
+        <div class="imeta">${typeBadge(it.type)}<span class="badge b-cat">${esc(it.category)}</span><span class="badge b-cat">${esc(it.source)}</span></div>
+        ${it.note ? `<div class="inote">${esc(it.note)}</div>` : ''}
+      </div>
+      <div class="iacts">
+        <select class="ssel" onchange="updStatus('${it.id}',this.value)">
+          <option value="pending" ${it.status==='pending'?'selected':''}>待製作</option>
+          <option value="draft" ${it.status==='draft'?'selected':''}>製作中</option>
+          <option value="done" ${it.status==='done'?'selected':''}>已發布</option>
+        </select>
+        <button class="btn btn-del btn-sm" onclick="delIdea('${it.id}')">刪</button>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════
+// AI CALL
+// ══════════════════════════════════════
+async function callAI(prompt, maxTokens = 1500) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': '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',
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: maxTokens,
+      messages: [{ role: 'user', content: prompt }] })
+  });
+  const data = await res.json();
+  const raw = data.content?.map(b => b.text||'').join('');
+  const m = raw.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('No JSON');
+  return JSON.parse(m[0]);
+}
+
+function saveGen(btnId, encoded) {
+  const d = JSON.parse(decodeURIComponent(encoded));
+  if (D.ideas.some(i => i.title === d.title)) { toast('已存過這個題目'); return; }
+  D.ideas.unshift({ id:gid(), ...d, status:'pending', note:'', created:Date.now() });
+  persist(); updateBadges();
+  const btn = document.getElementById(btnId);
+  if (btn) { btn.textContent = '✓ 已存'; btn.classList.add('saved'); }
+  toast('✦ 已存入靈感庫');
+}
+function renderAIItems(container, ideas, type, cat, prefix) {
+  const saved = new Set(D.ideas.map(function(i){ return i.title; }));
+  ideas.forEach(function(idea, i) {
+    const row = document.createElement('div'); row.className = 'aitem';
+    const num = document.createElement('div'); num.className = 'ainum'; num.textContent = String(i+1).padStart(2,'0');
+    const body = document.createElement('div'); body.className = 'aibody';
+    const tit = document.createElement('div'); tit.className = 'aititle'; tit.textContent = idea.title || '';
+    body.appendChild(tit);
+    const sub = idea.sub || idea.angle || idea.format || idea.why || '';
+    if (sub) { const s = document.createElement('div'); s.className = 'aisub'; s.textContent = sub; body.appendChild(s); }
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (type==='reels' ? 'b-r' : 'b-c');
+    badge.textContent = type==='reels' ? '🎬 Reels' : '🖼 輪播';
+    const isSaved = saved.has(idea.title);
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'ai-save' + (isSaved ? ' saved' : '');
+    saveBtn.id = prefix + i;
+    saveBtn.textContent = isSaved ? '✓ 已存' : '＋ 存入';
+    saveBtn.onclick = (function(idea, btnId, t, c){ return function() {
+      if (D.ideas.some(function(x){ return x.title === idea.title; })) { toast('已存過這個題目'); return; }
+      D.ideas.unshift({id:gid(), title:idea.title, type:t, category:c, source:'AI生成', status:'pending', note:idea.sub||idea.angle||idea.format||idea.why||'', created:Date.now()});
+      persist(); updateBadges();
+      const b = document.getElementById(btnId);
+      if (b) { b.textContent = '✓ 已存'; b.classList.add('saved'); }
+      toast('✦ 已存入靈感庫');
+    }; })(idea, prefix+i, type, cat);
+    row.appendChild(num); row.appendChild(body); row.appendChild(badge); row.appendChild(saveBtn);
+    container.appendChild(row);
+  });
+  // Save all button
+  const saveAllBtn = document.createElement('button');
+  saveAllBtn.className = 'btn btn-out btn-sm'; saveAllBtn.style.marginTop = '.6rem';
+  saveAllBtn.textContent = '全部存入靈感庫';
+  saveAllBtn.onclick = (function(ideas, type, cat, prefix){ return function() {
+    let added = 0;
+    ideas.forEach(function(idea, i) {
+      if (!D.ideas.some(function(x){ return x.title === idea.title; })) {
+        D.ideas.unshift({id:gid(), title:idea.title, type:type, category:cat, source:'AI生成', status:'pending', note:idea.sub||idea.angle||idea.format||idea.why||'', created:Date.now()});
+        added++;
+        const b = document.getElementById(prefix+i);
+        if (b) { b.textContent = '✓ 已存'; b.classList.add('saved'); }
+      }
+    });
+    persist(); updateBadges(); toast('✦ 已存入 ' + added + ' 個題目');
+  }; })(ideas, type, cat, prefix);
+  container.appendChild(saveAllBtn);
+}
+
+
+
+function saveAllItems(container, type, cat) {
+  const btns = container.querySelectorAll('.ai-save:not(.saved)');
+  let added = 0;
+  btns.forEach(btn => {
+    const title = btn.closest('.aitem')?.querySelector('.aititle')?.textContent;
+    if (title && !D.ideas.some(i => i.title === title)) {
+      D.ideas.unshift({ id:gid(), title, type, category:cat, source:'AI生成', status:'pending', note:'', created:Date.now() });
+      btn.textContent = '✓ 已存'; btn.classList.add('saved'); added++;
+    }
+  });
+  persist(); updateBadges(); toast(`✦ 已存入 ${added} 個題目`);
+}
+
+// ══════════════════════════════════════
+// GEN REELS
+// ══════════════════════════════════════
+async function genReels() {
+  const dir = document.getElementById('r-dir').value.trim();
+  if (!dir) { toast('請輸入方向'); return; }
+  const cat = document.getElementById('r-cat').value;
+  const n = document.getElementById('r-n').value;
+  const btn = document.getElementById('r-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 生成中⋯';
+  document.getElementById('r-out').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在生成⋯</div>';
+  try {
+    const pickerNoteR = getPickerDirs('r-dirpick');
+    const result = await callAI(`你是台灣塔羅占卜師的內容助理。
+${brandCtx()}
+${pickerNoteR}
+
+使用者想做一個關於「${dir}」的 Reels 題目，分類：${cat}。
+
+Reels 格式規則：
+- 句型A：「最近⋯？」或「總覺得⋯？」開頭，6–8個繁體中文字，說出觀眾心聲
+- 句型B：「測你⋯」開頭，8–11個繁體中文字，帶互動測試感
+- 語氣要符合品牌風格，避免使用品牌禁用詞
+
+請生成 ${n} 個題目，句型A和B混合，純 JSON 回覆：
+{"ideas":[{"title":"題目","type":"A或B","sub":"為什麼吸引人（7字內）"}]}`);
+    const out = document.getElementById('r-out');
+    out.innerHTML = '';
+    const rContainer = document.createElement('div');
+    rContainer.style.cssText = 'display:flex;flex-direction:column;gap:5px;margin-top:.9rem';
+    renderAIItems(rContainer, result.ideas, 'reels', cat, 'r-');
+    out.appendChild(rContainer);
+  } catch(e) {
+    document.getElementById('r-out').innerHTML = '<div style="color:var(--red);font-size:13px;padding:.8rem;font-style:italic">生成失敗，請重試</div>';
+  }
+  btn.disabled = false; btn.innerHTML = '✦ 生成 Reels 題目';
+}
+
+// ══════════════════════════════════════
+// GEN CAROUSEL
+// ══════════════════════════════════════
+async function genCarousel() {
+  const dir = document.getElementById('c-dir').value.trim();
+  if (!dir) { toast('請輸入方向'); return; }
+  const cat = document.getElementById('c-cat').value;
+  const n = document.getElementById('c-n').value;
+  const btn = document.getElementById('c-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 生成中⋯';
+  document.getElementById('c-out').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在生成⋯</div>';
+  try {
+    const pickerNoteC = getPickerDirs('c-dirpick');
+    const result = await callAI(`你是台灣塔羅占卜師的內容助理。
+${brandCtx()}
+${pickerNoteC}
+
+使用者想做關於「${dir}」的 IG 輪播貼文題目，分類：${cat}。
+
+輪播題目特色：有深度、帶教學性或故事性、讓人想存起來、12–20個繁體中文字。
+語氣符合品牌風格，避免禁用詞。
+
+純 JSON 回覆：
+{"ideas":[{"title":"輪播題目標題","format":"教學型/故事型/清單型/問答型","sub":"貼文提供的價值（7字內）"}]}`);
+    const out = document.getElementById('c-out');
+    out.innerHTML = '';
+    const cContainer = document.createElement('div');
+    cContainer.style.cssText = 'display:flex;flex-direction:column;gap:5px;margin-top:.9rem';
+    renderAIItems(cContainer, result.ideas, 'carousel', cat, 'c-');
+    out.appendChild(cContainer);
+  } catch(e) {
+    document.getElementById('c-out').innerHTML = '<div style="color:var(--red);font-size:13px;padding:.8rem;font-style:italic">生成失敗，請重試</div>';
+  }
+  btn.disabled = false; btn.innerHTML = '✦ 生成輪播題目';
+}
+
+// ══════════════════════════════════════
+// POLISH
+// ══════════════════════════════════════
+function setPolType(t) {
+  polType = t;
+  document.getElementById('pol-tab-r').className = 'ttab' + (t==='reels'?' active-r':'');
+  document.getElementById('pol-tab-c').className = 'ttab' + (t==='carousel'?' active-c':'');
+}
+
+async function runPolish() {
+  const raw = document.getElementById('pol-input').value.trim();
+  if (!raw) { toast('請輸入粗稿題目'); return; }
+  const vibe = document.getElementById('pol-vibe').value.trim();
+  const btn = document.getElementById('pol-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 優化中⋯';
+  document.getElementById('pol-out').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在優化⋯</div>';
+  const pickerNoteP = getPickerDirs('pol-dirpick');
+
+  const fmt = polType === 'reels'
+    ? `Reels 格式：句型A「最近/總覺得⋯？」6–8字 或 句型B「測你⋯」8–11字`
+    : `輪播格式：有深度、帶教學感、12–20字`;
+
+  try {
+    const result = await callAI(`你是台灣塔羅占卜師的內容助理。
+${brandCtx()}
+${pickerNoteP}
+
+使用者的粗稿題目：「${raw}」
+希望的感覺：${vibe || '更吸引人點擊，符合品牌風格'}
+格式要求：${fmt}
+
+請提供 3 個優化版本，每個方向不同，符合品牌語氣，純 JSON 回覆：
+{"variants":[{"title":"優化後題目","direction":"優化方向（5字內）","why":"為什麼這樣改（12字內）"}]}`);
+    let picked = null;
+    const out = document.getElementById('pol-out');
+    out.innerHTML = `<div class="card">
+      <div class="ctitle">三個優化版本 <span style="font-size:12px;font-family:'EB Garamond',serif;color:var(--ink3);letter-spacing:0">點選你喜歡的版本存入靈感庫</span></div>
+      ${result.variants?.map((v,i)=>`
+        <div class="variant" id="v${i}" onclick="pickVariant(${i},'${encodeURIComponent(v.title)}')">
+          <div class="variant-n">${esc(v.direction)}</div>
+          <div class="variant-t">${esc(v.title)}</div>
+          <div class="variant-why">${esc(v.why)}</div>
+        </div>`).join('')||''}
+      <div id="v-save" style="display:none;margin-top:.8rem;display:none">
+        <button class="btn btn-gold" onclick="savePickedVariant()">＋ 存入靈感庫</button>
+      </div>
+    </div>`;
+    window._pickedVariant = null;
+  } catch(e) {
+    document.getElementById('pol-out').innerHTML = '<div style="color:var(--red);font-size:13px;padding:.8rem;font-style:italic">生成失敗，請重試</div>';
+  }
+  btn.disabled = false; btn.innerHTML = '✏️ 生成三個優化版本';
+}
+
+function pickVariant(i, encoded) {
+  document.querySelectorAll('.variant').forEach(v => v.classList.remove('picked'));
+  document.getElementById('v'+i).classList.add('picked');
+  window._pickedVariant = decodeURIComponent(encoded);
+  document.getElementById('v-save').style.display = 'block';
+}
+
+function savePickedVariant() {
+  if (!window._pickedVariant) return;
+  D.ideas.unshift({ id:gid(), title:window._pickedVariant, type:polType, category:'其他', source:'AI潤飾', status:'pending', note:'', created:Date.now() });
+  persist(); updateBadges(); toast('✦ 已存入靈感庫');
+  window._pickedVariant = null;
+  document.querySelectorAll('.variant').forEach(v => v.classList.remove('picked'));
+  document.getElementById('v-save').style.display = 'none';
+}
+
+// ══════════════════════════════════════
+// COMPETITORS
+// ══════════════════════════════════════
+function toggleGuide() {
+  const box = document.getElementById('guide-box'), arrow = document.getElementById('g-arrow');
+  const open = box.style.display === 'none' || !box.style.display;
+  box.style.display = open ? 'block' : 'none';
+  arrow.style.transform = open ? 'rotate(90deg)' : 'rotate(0deg)';
+}
+
+function addComp() {
+  const name = document.getElementById('cp-name').value.trim();
+  const raw = document.getElementById('cp-titles').value.trim();
+  if (!name) { toast('請輸入競品名稱'); return; }
+  if (!raw) { toast('請貼上標題清單'); return; }
+  const titles = raw.split('\n').map(t=>t.trim()).filter(t=>t.length>1);
+  if (titles.length < 3) { toast('請貼上至少 3 個標題'); return; }
+  const comp = { id:gid(), name, titles, created:Date.now() };
+  D.competitors.unshift(comp);
+  document.getElementById('cp-name').value = ''; document.getElementById('cp-titles').value = '';
+  persist(); renderCompMini(); updateBadges();
+  selectComp(comp.id); toast(`◉ ${name} 已加入，AI 開始分析⋯`);
+}
+
+function renderCompMini() {
+  const el = document.getElementById('clist-mini');
+  document.getElementById('comp-count').textContent = D.competitors.length;
+  if (!D.competitors.length) { el.innerHTML = '<div style="text-align:center;padding:.8rem;color:var(--ink4);font-size:13px;font-style:italic">尚無競品</div>'; return; }
+  el.innerHTML = D.competitors.map(c => `
+    <div class="citem ${curComp===c.id?'active':''}" onclick="selectComp('${c.id}')">
+      <div class="cavat">${esc(c.name.charAt(0))}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div>
+        <div style="font-size:10px;color:var(--ink4)">${c.titles.length} 個標題</div>
+      </div>
+      <button class="btn btn-del btn-sm" onclick="event.stopPropagation();delComp('${c.id}')">刪</button>
+    </div>`).join('');
+}
+
+function delComp(id) {
+  if (!confirm('確定刪除？')) return;
+  D.competitors = D.competitors.filter(c => c.id !== id);
+  delete D.aiCache[id];
+  if (curComp === id) { curComp = null; document.getElementById('ai-result').innerHTML = '<div class="ai-empty">選擇競品開始分析</div>'; document.getElementById('reanalyze-btn').style.display = 'none'; document.getElementById('ai-comp-title').textContent = '選擇競品查看分析'; }
+  persist(); renderCompMini(); updateBadges();
+}
+
+function selectComp(id) {
+  curComp = id; renderCompMini();
+  const comp = D.competitors.find(c => c.id === id);
+  if (!comp) return;
+  document.getElementById('ai-comp-title').textContent = `分析：${comp.name}`;
+  document.getElementById('reanalyze-btn').style.display = 'inline-flex';
+  if (D.aiCache[id]) renderCompResult(D.aiCache[id], comp);
+  else runCompAI();
+}
+
+async function runCompAI() {
+  const comp = D.competitors.find(c => c.id === curComp);
+  if (!comp) return;
+  const btn = document.getElementById('reanalyze-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="sp"></span>'; }
+  showProg(0);
+  const resEl = document.getElementById('ai-result');
+  if (resEl) resEl.innerHTML = '<div style="text-align:center;padding:3rem 1rem;color:var(--ink4)"><div class="sp" style="width:20px;height:20px;border-width:2.5px;margin:0 auto 1rem"></div><div style="font-family:\'Cormorant Garamond\',serif;font-size:15px;color:var(--ink2)">AI 正在分析 ' + comp.titles.length + ' 個標題⋯</div></div>';
+  try {
+    showProg(30);
+    // Build titles text without template literals
+    const titlesText = comp.titles.map(function(t, i) { return (i+1) + '. ' + t; }).join('\n');
+    const promptParts = [
+      '你是專業內容策略師，協助台灣塔羅占卜師分析競品。',
+      brandCtx(),
+      '競品名稱：' + comp.name,
+      '標題清單（' + comp.titles.length + ' 個）：',
+      titlesText,
+      '',
+      '分析並純 JSON 回覆：',
+      '{"summary":{"top_cats":["類型1","類型2","類型3"],"style":"風格描述（12字）"},"formula":{"patterns":[{"name":"公式","example":"範例","freq":"高/中/低"},{"name":"公式2","example":"範例2","freq":"高/中"}],"keywords":["詞1","詞2","詞3","詞4"]},"gaps":[{"topic":"缺口話題","reason":"機會原因（10字）","level":"高/中"},{"topic":"缺口2","reason":"原因","level":"高/中"},{"topic":"缺口3","reason":"原因","level":"中"},{"topic":"缺口4","reason":"原因","level":"中"}],"reels_ideas":[{"title":"符合品牌格式的Reels題目","angle":"差異化角度（7字）"},{"title":"題目2","angle":"角度"},{"title":"題目3","angle":"角度"},{"title":"題目4","angle":"角度"},{"title":"題目5","angle":"角度"}],"carousel_ideas":[{"title":"輪播題目（12-20字）","format":"類型"},{"title":"輪播2","format":"類型"},{"title":"輪播3","format":"類型"},{"title":"輪播4","format":"類型"},{"title":"輪播5","format":"類型"}],"diff":{"avoid":"避開競爭的核心（10字）","edge":"你的差異化方向（18字）"}}'
+    ];
+    const prompt = promptParts.filter(function(l){ return l !== undefined; }).join('\n');
+    const result = await callAI(prompt, 2500);
+    showProg(90);
+    D.aiCache[curComp] = result;
+    persist();
+    setTimeout(function() {
+      const pb = document.getElementById('ai-prog');
+      if (pb) pb.style.display = 'none';
+      renderCompResult(result, comp);
+    }, 300);
+  } catch(e) {
+    const resEl2 = document.getElementById('ai-result');
+    if (resEl2) resEl2.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--red);font-size:13px;font-style:italic">分析失敗，請稍後重試<br><button class="btn btn-ghost btn-sm" style="margin-top:.8rem" onclick="runCompAI()">重試</button></div>';
+    const pb = document.getElementById('ai-prog');
+    if (pb) pb.style.display = 'none';
+  }
+  if (btn) { btn.disabled = false; btn.innerHTML = '↺ 重新分析'; }
+}
+
+function showProg(p) {
+  const b = document.getElementById('ai-prog'), f = document.getElementById('ai-prog-f');
+  if (b) b.style.display = 'block';
+  if (f) f.style.width = p + '%';
+}
+
+function renderCompResult(r, comp) {
+  const container = document.getElementById('ai-result');
+  if (!container) return;
+  container.innerHTML = '';
+
+  function section(label) {
+    const sec = document.createElement('div'); sec.style.marginBottom = '1.4rem';
+    const h = document.createElement('div'); h.className = 'ana-h'; h.textContent = label;
+    sec.appendChild(h); return sec;
+  }
+
+  // Summary
+  const s1 = section('◈ 競品全覽');
+  if (r.summary && r.summary.top_cats && r.summary.top_cats.length) {
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.5rem';
+    r.summary.top_cats.forEach(function(c) {
+      const b = document.createElement('span'); b.className = 'badge b-cat'; b.textContent = c; row.appendChild(b);
+    });
+    s1.appendChild(row);
+  }
+  if (r.summary && r.summary.style) {
+    const d = document.createElement('div'); d.style.cssText = 'font-size:12px;color:var(--ink3);font-style:italic'; d.textContent = '風格：' + r.summary.style; s1.appendChild(d);
+  }
+  container.appendChild(s1);
+
+  // Formula
+  const s2 = section('◉ 標題公式');
+  if (r.formula && r.formula.patterns) {
+    r.formula.patterns.forEach(function(p) {
+      const row = document.createElement('div'); row.style.cssText = 'padding:7px 0;border-bottom:.5px solid var(--border)';
+      const top = document.createElement('div'); top.style.cssText = 'display:flex;gap:6px;margin-bottom:2px;align-items:center';
+      const nm = document.createElement('span'); nm.style.cssText = 'font-size:13px;color:var(--ink2);flex:1'; nm.textContent = p.name;
+      const fr = document.createElement('span'); fr.className = 'badge b-cat'; fr.textContent = p.freq;
+      top.appendChild(nm); top.appendChild(fr); row.appendChild(top);
+      const ex = document.createElement('div'); ex.style.cssText = 'font-size:12px;color:var(--ink4);font-style:italic;padding-left:8px;border-left:1.5px solid var(--border2)'; ex.textContent = '例：' + p.example;
+      row.appendChild(ex); s2.appendChild(row);
+    });
+  }
+  if (r.formula && r.formula.keywords && r.formula.keywords.length) {
+    const kw = document.createElement('div'); kw.style.cssText = 'margin-top:.7rem;display:flex;flex-wrap:wrap;gap:4px';
+    r.formula.keywords.forEach(function(k) {
+      const t = document.createElement('span'); t.style.cssText = 'padding:2px 9px;background:var(--goldf);border-radius:20px;font-size:12px;color:var(--gold2)'; t.textContent = k; kw.appendChild(t);
+    });
+    s2.appendChild(kw);
+  }
+  container.appendChild(s2);
+
+  // Gaps
+  const s3 = section('✦ 市場缺口');
+  if (r.gaps && r.gaps.length) {
+    r.gaps.forEach(function(g) {
+      const gbox = document.createElement('div'); gbox.style.cssText = 'background:var(--purplef);border:1px solid var(--purpleb);border-radius:3px;padding:8px 11px;margin-bottom:5px';
+      const gtop = document.createElement('div'); gtop.style.cssText = 'display:flex;gap:6px;margin-bottom:2px;align-items:center';
+      const gtopic = document.createElement('span'); gtopic.style.cssText = 'font-size:13px;color:rgba(200,190,240,.9);flex:1'; gtopic.textContent = g.topic;
+      const glvl = document.createElement('span'); glvl.className = 'badge'; glvl.style.cssText = 'background:var(--purplef);color:var(--purple);border:1px solid var(--purpleb)'; glvl.textContent = g.level;
+      gtop.appendChild(gtopic); gtop.appendChild(glvl); gbox.appendChild(gtop);
+      const gr = document.createElement('div'); gr.style.cssText = 'font-size:11px;color:rgba(180,165,230,.55);font-style:italic'; gr.textContent = g.reason;
+      gbox.appendChild(gr); s3.appendChild(gbox);
+    });
+  }
+  container.appendChild(s3);
+
+  // Reels ideas
+  const s4 = section('🎬 Reels 題目（針對缺口）');
+  if (r.reels_ideas && r.reels_ideas.length) {
+    const rc = document.createElement('div');
+    renderAIItems(rc, r.reels_ideas, 'reels', '其他', 'cr-');
+    s4.appendChild(rc);
+  }
+  container.appendChild(s4);
+
+  // Carousel ideas
+  const s5 = section('🖼 輪播題目（針對缺口）');
+  if (r.carousel_ideas && r.carousel_ideas.length) {
+    const cc = document.createElement('div');
+    renderAIItems(cc, r.carousel_ideas, 'carousel', '其他', 'cc-');
+    s5.appendChild(cc);
+  }
+  container.appendChild(s5);
+
+  // Diff
+  if (r.diff) {
+    const s6 = section('◉ 差異化策略');
+    const avbox = document.createElement('div'); avbox.style.cssText = 'background:rgba(192,96,96,.07);border-left:2px solid var(--red);border-radius:3px;padding:.8rem 1rem;margin-bottom:.6rem';
+    const avlbl = document.createElement('div'); avlbl.style.cssText = 'font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:4px'; avlbl.textContent = '避開競爭';
+    const avtxt = document.createElement('div'); avtxt.style.cssText = 'font-size:13px;color:var(--ink2)'; avtxt.textContent = r.diff.avoid || '';
+    avbox.appendChild(avlbl); avbox.appendChild(avtxt); s6.appendChild(avbox);
+    const edbox = document.createElement('div'); edbox.style.cssText = 'background:var(--purplef);border-left:2px solid var(--purple);border-radius:3px;padding:.8rem 1rem';
+    const edlbl = document.createElement('div'); edlbl.style.cssText = 'font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:4px'; edlbl.textContent = '你的定位';
+    const edtxt = document.createElement('div'); edtxt.style.cssText = 'font-size:13px;color:var(--ink2)'; edtxt.textContent = r.diff.edge || '';
+    edbox.appendChild(edlbl); edbox.appendChild(edtxt); s6.appendChild(edbox);
+    container.appendChild(s6);
+  }
+}
+
+function saveAllComp(field, type) {
+  const comp = D.competitors.find(c => c.id === curComp);
+  if (!comp || !D.aiCache[curComp]) return;
+  const ideas = D.aiCache[curComp][field] || [];
+  let added = 0;
+  ideas.forEach(function(idea, i) {
+    if (!D.ideas.some(function(x){ return x.title === idea.title; })) {
+      D.ideas.unshift({id:gid(), title:idea.title, type:type, category:'其他', source:'競品分析', status:'pending', note:idea.angle||idea.format||'', created:Date.now()});
+      added++;
+      const prefix = type === 'reels' ? 'ri' : 'ci';
+      const btn = document.getElementById('cp-' + prefix + i);
+      if (btn) { btn.textContent = '✓ 已存'; btn.classList.add('saved'); }
+    }
+  });
+  persist(); updateBadges(); toast('✦ 已存入 ' + added + ' 個題目');
+}
+
+
+// ══════════════════════════════════════
+// AUDIENCE
+// ══════════════════════════════════════
+function addAud() {
+  const q = document.getElementById('a-q').value.trim();
+  if (!q) { toast('請輸入問題內容'); return; }
+  D.audience.unshift({ id:gid(), question:q, source:document.getElementById('a-src').value, heat:document.getElementById('a-heat').value, created:Date.now() });
+  document.getElementById('a-q').value = '';
+  persist(); renderAud(); updateBadges(); toast('✧ 問題已記錄');
+}
+
+function audToIdea(type) {
+  const q = document.getElementById('a-q').value.trim();
+  if (!q) { toast('請輸入問題內容'); return; }
+  addAud();
+  D.ideas.unshift({ id:gid(), title:q, type, category:'其他', source:'觀眾提問', status:'pending', note:'', created:Date.now() });
+  persist(); renderIdeas(); updateBadges(); toast(`✧ 已轉為${type==='reels'?'Reels':'輪播'}題目`);
+}
+
+async function genScript() {
+  const q = document.getElementById('a-q').value.trim();
+  if (!q) { toast('請輸入觀眾問題'); return; }
+  const btn = document.getElementById('script-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 生成中⋯';
+  document.getElementById('script-out').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在生成腳本大綱⋯</div>';
+  try {
+    const result = await callAI(`你是台灣塔羅占卜師的內容助理。
+${brandCtx()}
+
+觀眾問題：「${q}」
+
+請為這個問題生成一個 Reels 腳本大綱，純 JSON 回覆：
+{"title":"Reels 標題（符合格式：最近/總覺得6-8字 或 測你8-11字）","hook":"開場白（前3秒要說什麼，抓住注意力，20字內）","middle":"中段內容（塔羅解讀重點，分2-3個點，每點10字內）","ending":"結尾（收尾語氣，引發共鳴或行動，15字內）","cta":"互動引導（留言/收藏/分享的話術，12字內）","notes":"拍攝建議（可選）"}`);
+    document.getElementById('script-out').innerHTML = `
+      <div class="card" style="margin-bottom:.85rem">
+        <div class="ctitle">✦ Reels 腳本大綱</div>
+        <div style="margin-bottom:.9rem;padding:.6rem .9rem;background:var(--goldf);border:1px solid var(--goldb);border-radius:3px">
+          <div style="font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px">建議標題</div>
+          <div style="font-size:15px;color:var(--gold2);font-family:'Cormorant Garamond',serif;font-weight:600">${esc(result.title||'')}</div>
+        </div>
+        <div class="outline-sec"><div class="outline-tag">🎬 開場（前 3 秒）</div><div class="outline-txt">${esc(result.hook||'')}</div></div>
+        <div class="outline-sec" style="border-left-color:var(--purple)"><div class="outline-tag" style="color:var(--purple)">📖 中段內容</div><div class="outline-txt">${esc(result.middle||'')}</div></div>
+        <div class="outline-sec" style="border-left-color:var(--teal)"><div class="outline-tag" style="color:var(--teal)">✨ 結尾</div><div class="outline-txt">${esc(result.ending||'')}</div></div>
+        <div class="outline-sec" style="border-left-color:var(--red)"><div class="outline-tag" style="color:var(--red)">💬 互動引導（CTA）</div><div class="outline-txt">${esc(result.cta||'')}</div></div>
+        ${result.notes ? `<div style="margin-top:.6rem;font-size:12px;color:var(--ink3);font-style:italic">📷 ${esc(result.notes)}</div>` : ''}
+        <div style="margin-top:.9rem;display:flex;gap:8px">
+          <button class="btn btn-gold btn-sm" onclick="saveScriptToIdeas('${encodeURIComponent(result.title||'')}')">＋ 題目存入靈感庫</button>
+        </div>
+      </div>`;
+    addAud();
+  } catch(e) {
+    document.getElementById('script-out').innerHTML = '<div style="color:var(--red);font-size:13px;padding:.8rem;font-style:italic">生成失敗，請重試</div>';
+  }
+  btn.disabled = false; btn.innerHTML = '✦ 生成 Reels 腳本大綱';
+}
+
+function saveScriptToIdeas(encoded) {
+  const title = decodeURIComponent(encoded);
+  if (!title) return;
+  D.ideas.unshift({ id:gid(), title, type:'reels', category:'其他', source:'觀眾提問', status:'pending', note:'', created:Date.now() });
+  persist(); updateBadges(); toast('✦ 已存入靈感庫');
+}
+
+function delAud(id) { D.audience = D.audience.filter(a => a.id !== id); persist(); renderAud(); updateBadges(); }
+
+function renderAud() {
+  const el = document.getElementById('alist');
+  if (!D.audience.length) { el.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--ink4);font-style:italic;font-size:14px">還沒有觀眾問題</div>'; return; }
+  const hM = { high:'<span class="badge b-hot">常見問題</span>', med:'<span class="badge b-cat">偶爾</span>', low:'<span class="badge b-cat" style="opacity:.6">單次</span>' };
+  const sM = { 'ig-comment':'IG留言','ig-dm':'IG私訊','blog':'部落格','line':'LINE','other':'其他' };
+  el.innerHTML = D.audience.map(a => `
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:1rem;margin-bottom:.65rem">
+      <div style="display:flex;align-items:flex-start;gap:8px">
+        <div style="flex:1">
+          <div style="font-size:14px;color:var(--ink);line-height:1.5;margin-bottom:5px">${esc(a.question)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+            ${hM[a.heat]||''}<span class="badge b-cat">${esc(sM[a.source]||a.source)}</span>
+            <span style="font-size:11px;color:var(--ink4);margin-left:auto">${fd(a.created)}</span>
+          </div>
+        </div>
+        <button class="btn btn-del btn-sm" onclick="delAud('${a.id}')">刪</button>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════
+// CALENDAR
+// ══════════════════════════════════════
+function calKey(y, m, d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+const MN = ['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+
+function calMove(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  document.getElementById('cal-lbl').textContent = `${calYear} 年 ${MN[calMonth]}月`;
+  const grid = document.getElementById('cal-grid');
+  const dows = [...grid.querySelectorAll('.cal-dow')];
+  grid.innerHTML = ''; dows.forEach(d => grid.appendChild(d));
+  const first = new Date(calYear, calMonth, 1).getDay();
+  const dim = new Date(calYear, calMonth+1, 0).getDate();
+  const prev = new Date(calYear, calMonth, 0).getDate();
+  const today = new Date();
+  for (let i = 0; i < first; i++) grid.appendChild(makeDay(calYear, calMonth-1, prev-first+1+i, true));
+  for (let d = 1; d <= dim; d++) {
+    const isT = today.getFullYear()===calYear && today.getMonth()===calMonth && today.getDate()===d;
+    grid.appendChild(makeDay(calYear, calMonth, d, false, isT));
+  }
+  const rem = (7 - (first+dim)%7) % 7;
+  for (let d = 1; d <= rem; d++) grid.appendChild(makeDay(calYear, calMonth+1, d, true));
+  updateCalStats();
+}
+
+function makeDay(y, m, d, other, isToday=false) {
+  const key = calKey(y, m, d);
+  const sched = D.schedule[key] || [];
+  const div = document.createElement('div');
+  div.className = 'cal-day' + (other?' other':'') + (isToday?' today':'');
+  div.dataset.key = key;
+  div.innerHTML = `<div class="cal-dn">${d}</div>` +
+    sched.map((s,i) => `<span class="cal-chip ${s.type==='reels'?'r':'c'} ${s.done?'done':''}"
+      draggable="true" title="${esc(s.title)}"
+      ondragstart="event.stopPropagation();dragInfo={key:'${key}',idx:${i}};event.dataTransfer.effectAllowed='move'"
+      onclick="event.stopPropagation();toggleCalDone('${key}',${i})"
+      >${esc(s.title.length>13?s.title.slice(0,12)+'…':s.title)}</span>`).join('');
+  if (!other) {
+    div.addEventListener('click', () => openDay(y, m, d));
+    div.addEventListener('dragover', e => { e.preventDefault(); div.classList.add('drag-over'); });
+    div.addEventListener('dragleave', () => div.classList.remove('drag-over'));
+    div.addEventListener('drop', e => { e.preventDefault(); div.classList.remove('drag-over'); dropOnDay(key); });
+  }
+  return div;
+}
+
+function dropOnDay(targetKey) {
+  if (!dragInfo || dragInfo.key === targetKey) { dragInfo = null; return; }
+  const sched = D.schedule[dragInfo.key];
+  if (!sched) { dragInfo = null; return; }
+  const post = sched.splice(dragInfo.idx, 1)[0];
+  if (!D.schedule[targetKey]) D.schedule[targetKey] = [];
+  D.schedule[targetKey].push(post);
+  dragInfo = null; persist(); renderCalendar();
+}
+
+function toggleCalDone(key, idx) {
+  const s = D.schedule[key]?.[idx]; if (!s) return;
+  s.done = !s.done;
+  if (s.ideaId) { const it = D.ideas.find(i => i.id === s.ideaId); if (it) it.status = s.done ? 'done' : 'draft'; }
+  persist(); renderCalendar(); toast(s.done ? '✓ 標記已發布' : '已取消發布');
+}
+
+function updateCalStats() {
+  const pre = `${calYear}-${String(calMonth+1).padStart(2,'0')}`;
+  const all = Object.entries(D.schedule).filter(([k]) => k.startsWith(pre)).flatMap(([,v]) => v);
+  document.getElementById('cw-total').textContent = all.length;
+  document.getElementById('cw-r').textContent = all.filter(p => p.type==='reels').length;
+  document.getElementById('cw-c').textContent = all.filter(p => p.type==='carousel').length;
+  document.getElementById('cw-done').textContent = all.filter(p => p.done).length;
+}
+
+// AI SCHEDULE
+async function genSchedule() {
+  const b = D.brand;
+  const pending = D.ideas.filter(i => i.status !== 'done').slice(0, 30);
+  if (!pending.length) { toast('靈感庫沒有待製作的題目'); return; }
+  const btn = document.getElementById('ai-sched-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> AI 排程中⋯';
+  document.getElementById('ai-sched-out').innerHTML = '<div style="font-size:13px;color:var(--ink4);font-style:italic;padding:.5rem 0">AI 正在規劃本月發布計畫⋯</div>';
+  const freq = b.freq || 3;
+  const ratio = b.reelsRatio || 50;
+  const dim = new Date(calYear, calMonth+1, 0).getDate();
+  try {
+    const result = await callAI(`你是台灣塔羅占卜師的內容排程助理。
+
+品牌發布節奏：每週 ${freq} 篇，Reels 佔 ${ratio}%，輪播佔 ${100-ratio}%
+本月天數：${dim} 天（${calYear}年${MN[calMonth]}月）
+
+待發布題目庫（只能從這裡選）：
+${pending.map((it,i)=>(i+1)+'. ['+(it.type==='reels'?'Reels':'輪播')+'] '+it.title).join('\n')}
+
+請規劃本月完整發布計畫，考慮：
+- 週五、六建議發感情類（互動較高）
+- Reels 和輪播交替，不連續同類型
+- 節奏均勻，不要集中
+
+純 JSON 回覆：
+{"plan":[{"day":日期數字,"title":"題目標題（必須來自上方列表）","type":"reels或carousel","reason":"安排原因（8字內）"}]}`, 2000);
+    if (result.plan?.length) {
+      // Apply to schedule
+      result.plan.forEach(p => {
+        const key = calKey(calYear, calMonth, p.day);
+        if (!D.schedule[key]) D.schedule[key] = [];
+        if (!D.schedule[key].some(s => s.title === p.title)) {
+          const idea = D.ideas.find(i => i.title === p.title);
+          D.schedule[key].push({ title:p.title, type:p.type||'reels', done:false, ideaId:idea?.id });
+          if (idea) idea.status = 'draft';
+        }
+      });
+      persist(); renderCalendar();
+      document.getElementById('ai-sched-out').innerHTML = `
+        <div class="card" style="margin-bottom:.85rem">
+          <div class="ctitle">✦ AI 本月發布計畫 <span style="font-size:12px;font-family:'EB Garamond',serif;color:var(--ink3);letter-spacing:0">已自動加入月曆</span></div>
+          ${result.plan.slice(0,10).map(p=>`
+            <div class="sug-day">
+              <div class="sug-date">${MN[calMonth]}月 ${p.day} 日</div>
+              ${typeBadge(p.type||'reels')}
+              <div class="sug-title">${esc(p.title)}</div>
+              <div style="font-size:11px;color:var(--ink4);font-style:italic">${esc(p.reason||'')}</div>
+            </div>`).join('')}
+          ${result.plan.length > 10 ? `<div style="font-size:12px;color:var(--ink3);font-style:italic;padding:.4rem 0">⋯ 共 ${result.plan.length} 個排程已加入月曆</div>` : ''}
+        </div>`;
+      toast(`✦ AI 已規劃 ${result.plan.length} 篇發布計畫`);
+    }
+  } catch(e) {
+    document.getElementById('ai-sched-out').innerHTML = '<div style="color:var(--red);font-size:12px;font-style:italic">排程失敗，請重試</div>';
+  }
+  btn.disabled = false; btn.innerHTML = '✦ AI 幫我排這個月';
+}
+
+// DAY MODAL
+function openDay(y, m, d) {
+  modalDate = { y, m, d };
+  const key = calKey(y, m, d);
+  document.getElementById('modal-h').textContent = `${y} 年 ${MN[m]}月 ${d} 日`;
+  document.getElementById('modal-sub').textContent = '點選靈感庫題目或直接輸入新題目';
+  document.getElementById('modal-title').value = '';
+  document.getElementById('pk-search').value = '';
+  setPick('all');
+  renderModalExisting(key);
+  renderPicker();
+  document.getElementById('day-modal').style.display = 'flex';
+}
+function closeModal() { document.getElementById('day-modal').style.display = 'none'; modalDate = null; }
+
+function renderModalExisting(key) {
+  const sched = D.schedule[key] || [];
+  const el = document.getElementById('modal-existing');
+  if (!sched.length) { el.innerHTML = '<div style="font-size:12px;color:var(--ink4);font-style:italic;padding:.3rem 0 .5rem">這天還沒有排程</div>'; return; }
+  el.innerHTML = sched.map((s,i) => `
+    <div class="sched-row">
+      <span class="badge ${s.type==='reels'?'b-r':'b-c'}">${s.type==='reels'?'🎬':'🖼'}</span>
+      <span style="flex:1;font-size:13px;color:var(--ink2);${s.done?'opacity:.5;text-decoration:line-through':''}">${esc(s.title)}</span>
+      <button onclick="toggleCalDone('${key}',${i});renderModalExisting('${key}')"
+        style="font-size:11px;padding:2px 7px;background:${s.done?'var(--tealf)':'var(--goldf)'};border:1px solid ${s.done?'var(--tealb)':'var(--goldb)'};border-radius:2px;cursor:pointer;color:${s.done?'var(--teal)':'var(--gold2)'};font-family:'EB Garamond',serif;white-space:nowrap">
+        ${s.done?'✓ 已發布':'待發布'}</button>
+      <button onclick="removeFromDay('${key}',${i})" class="btn btn-del btn-sm">刪</button>
+    </div>`).join('');
+}
+
+function removeFromDay(key, idx) {
+  if (!D.schedule[key]) return;
+  D.schedule[key].splice(idx, 1);
+  persist(); renderCalendar(); if (modalDate) renderModalExisting(key); updateCalStats();
+}
+
+function setPick(f) {
+  pickFilt = f;
+  ['all','r','c'].forEach((t,i) => {
+    const ids = ['pk-all','pk-r','pk-c'];
+    const cls = ['active-a','active-r','active-c'];
+    const btn = document.getElementById(ids[i]);
+    if (btn) btn.className = 'ttab' + (f===['all','reels','carousel'][i]?' '+cls[i]:'');
+  });
+  renderPicker();
+}
+
+function renderPicker() {
+  const q = (document.getElementById('pk-search')?.value||'').toLowerCase();
+  let ideas = [...D.ideas].filter(i => i.status !== 'done');
+  if (pickFilt === 'reels') ideas = ideas.filter(i => i.type === 'reels');
+  else if (pickFilt === 'carousel') ideas = ideas.filter(i => i.type === 'carousel');
+  if (q) ideas = ideas.filter(i => i.title.toLowerCase().includes(q));
+  const el = document.getElementById('idea-picker'); if (!el) return;
+  if (!ideas.length) { el.innerHTML = '<div style="font-size:12px;color:var(--ink4);font-style:italic;padding:.5rem">沒有符合的題目</div>'; return; }
+  el.innerHTML = ideas.slice(0,25).map(it => `
+    <div class="pick-item" onclick="pickIdea('${it.id}')">
+      <span class="badge ${it.type==='reels'?'b-r':'b-c'}">${it.type==='reels'?'🎬':'🖼'}</span>
+      <span style="font-size:13px;color:var(--ink2);flex:1;line-height:1.3">${esc(it.title)}</span>
+      <span class="badge b-cat" style="flex-shrink:0">${esc(it.category)}</span>
+    </div>`).join('');
+}
+
+function pickIdea(ideaId) {
+  if (!modalDate) return;
+  const it = D.ideas.find(i => i.id === ideaId); if (!it) return;
+  const key = calKey(modalDate.y, modalDate.m, modalDate.d);
+  if (!D.schedule[key]) D.schedule[key] = [];
+  if (D.schedule[key].some(s => s.ideaId === ideaId)) { toast('這個題目已排在這天'); return; }
+  D.schedule[key].push({ ideaId, title:it.title, type:it.type, done:false });
+  it.status = 'draft';
+  persist(); renderCalendar(); renderModalExisting(key); updateCalStats(); toast('✦ 已排入月曆');
+}
+
+function addToDay() {
+  if (!modalDate) return;
+  const title = document.getElementById('modal-title').value.trim();
+  if (!title) { toast('請輸入題目標題'); return; }
+  const type = document.getElementById('modal-type').value;
+  const key = calKey(modalDate.y, modalDate.m, modalDate.d);
+  if (!D.schedule[key]) D.schedule[key] = [];
+  D.schedule[key].push({ title, type, done:false });
+  D.ideas.unshift({ id:gid(), title, type, category:'其他', source:'月曆新增', status:'draft', note:'', created:Date.now() });
+  document.getElementById('modal-title').value = '';
+  persist(); renderCalendar(); renderModalExisting(key); updateBadges(); updateCalStats(); toast('✦ 已加入月曆與靈感庫');
+}
+
+// ══════════════════════════════════════
+// STATS
+// ══════════════════════════════════════
+function renderStats() {
+  renderCountdown();
+  const ideas = D.ideas;
+  document.getElementById('s-r').textContent = ideas.filter(i => i.type==='reels').length;
+  document.getElementById('s-c').textContent = ideas.filter(i => i.type==='carousel').length;
+  document.getElementById('s-done').textContent = ideas.filter(i => i.status==='done').length;
+  document.getElementById('s-aud').textContent = D.audience.length;
+
+  // Weekly progress
+  const b = D.brand; const freq = b.freq || 3;
+  const now = new Date(); const day = now.getDay();
+  const weekStart = new Date(now); weekStart.setDate(now.getDate() - day);
+  let weekDone = 0;
+  for (let i = 0; i <= 6; i++) {
+    const d = new Date(weekStart); d.setDate(weekStart.getDate()+i);
+    const key = calKey(d.getFullYear(), d.getMonth(), d.getDate());
+    weekDone += (D.schedule[key]||[]).filter(s=>s.done).length;
+  }
+  const pct = Math.min(100, Math.round(weekDone/freq*100));
+  document.getElementById('freq-prog').innerHTML = `
+    <div class="prog-label">本週已發布 ${weekDone} / 目標 ${freq} 篇</div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:12px;color:var(--ink3);font-style:italic">${pct>=100?'🎉 本週目標達成！':pct>=50?'進行中，繼續加油':'本週才剛開始'}</div>`;
+
+  function bars(map, color, elId) {
+    const entries = Object.entries(map).sort((a,b)=>b[1]-a[1]);
+    const max = entries[0]?.[1]||1;
+    const el = document.getElementById(elId);
+    el.innerHTML = entries.length
+      ? entries.map(([k,v])=>`<div class="bar-row"><div class="bar-lbl">${esc(k)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%;background:${color}"></div></div><div class="bar-cnt">${v}</div></div>`).join('')
+      : '<div style="padding:.5rem;color:var(--ink4);font-style:italic;font-size:13px">尚無資料</div>';
+  }
+  const cats={}, srcs={};
+  ideas.forEach(i=>{cats[i.category]=(cats[i.category]||0)+1;srcs[i.source]=(srcs[i.source]||0)+1;});
+  bars(cats,'var(--gold)','cat-bars');
+  bars(srcs,'var(--purple)','src-bars');
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+
+// ══════════════════════════════════════
+// ANALYTICS
+// ══════════════════════════════════════
+let apFilt = 'all';
+
+function addPost() {
+  const title = document.getElementById('ap-title').value.trim();
+  if (!title) { toast('請輸入貼文標題'); return; }
+  const post = {
+    id: gid(), title,
+    date: document.getElementById('ap-date').value.trim() || new Date().toISOString().slice(0,10),
+    type: document.getElementById('ap-type').value,
+    category: document.getElementById('ap-cat').value,
+    likes: parseInt(document.getElementById('ap-likes').value)||0,
+    saves: parseInt(document.getElementById('ap-saves').value)||0,
+    comments: parseInt(document.getElementById('ap-comments').value)||0,
+    shares: parseInt(document.getElementById('ap-shares').value)||0,
+    reach: parseInt(document.getElementById('ap-reach').value)||0,
+    converted: (document.getElementById('ap-bookings')||{}).value > 0 ? 'yes' : 'no',
+    bookings: parseInt((document.getElementById('ap-bookings')||{}).value)||0,
+    iglink: ((document.getElementById('ap-iglink')||{}).value||'').trim(),
+    feel: getSelectedFeel('ap-feel-chips'),
+    feelNote: ((document.getElementById('ap-feel-note')||{}).value||'').trim(),
+    created: Date.now()
+  };
+  if (!D.posts) D.posts = [];
+  D.posts.unshift(post);
+  ['ap-title','ap-date','ap-likes','ap-saves','ap-comments','ap-shares','ap-reach'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  persist(); renderPosts(); renderReusePicker(); runGapDetection(); updateBadges(); toast('📈 已加入數據庫');
+}
+
+function filtAP(btn, val) {
+  document.querySelectorAll('#ap-filters .fp').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); apFilt = val; renderPosts();
+}
+
+function delPost(id) {
+  D.posts = (D.posts||[]).filter(p => p.id !== id);
+  persist(); renderPosts();
+}
+
+function renderPosts() {
+  const posts = (D.posts||[]).filter(p => apFilt==='all'||p.type===apFilt);
+  const el = document.getElementById('post-list');
+  if (!posts.length) { el.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--ink4);font-style:italic;font-size:13px">還沒有貼文數據<br>新增第一篇開始追蹤</div>'; return; }
+  el.innerHTML = posts.map(p => {
+    const eng = p.likes + p.saves*2 + p.comments*1.5 + p.shares*3;
+    const feelIconMap2 = {fire:'🔥',good:'👍',ok:'😐',dm:'💬'};
+    const feelIcon2 = p.feel ? (feelIconMap2[p.feel]||'') : '';
+    const bookBadge = p.bookings > 0 ? '<span class="badge b-done" style="margin-left:4px">📅 ' + p.bookings + ' 預約</span>' : '';
+    const igBtnHtml = p.iglink ? '<a href="' + esc(p.iglink) + '" target="_blank" style="padding:3px 9px;background:var(--purplef);border:1px solid var(--purpleb);border-radius:2px;font-size:11px;color:var(--purple);text-decoration:none">↗ IG</a>' : '';
+    const feelNoteHtml = p.feelNote ? '<div style="font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px">' + esc(p.feelNote) + '</div>' : '';
+    return '<div class="post-row">'
+      + '<div style="flex:1;min-width:0">'
+      + '<div style="margin-bottom:3px">' + typeBadge(p.type) + '<span class="badge b-cat" style="margin-left:4px">' + esc(p.category) + '</span>' + bookBadge + (feelIcon2 ? '<span style="margin-left:5px;font-size:13px">' + feelIcon2 + '</span>' : '') + '</div>'
+      + '<div class="post-title">' + esc(p.title) + '</div>'
+      + '<div style="font-size:11px;color:var(--ink4);margin-top:2px">' + esc(p.date) + '</div>'
+      + feelNoteHtml
+      + '</div>'
+      + '<div class="post-stats">'
+      + '<div class="pstat"><div class="pstat-n">' + p.likes.toLocaleString() + '</div><div class="pstat-l">👍</div></div>'
+      + '<div class="pstat"><div class="pstat-n">' + p.saves.toLocaleString() + '</div><div class="pstat-l">🔖</div></div>'
+      + '<div class="pstat"><div class="pstat-n">' + p.comments.toLocaleString() + '</div><div class="pstat-l">💬</div></div>'
+      + '<div class="pstat"><div class="pstat-n">' + p.shares.toLocaleString() + '</div><div class="pstat-l">↗</div></div>'
+      + '</div>'
+      + '<div style="display:flex;gap:5px;align-items:center;flex-shrink:0">'
+      + igBtnHtml
+      + '<button class="btn btn-del btn-sm" onclick="delPost(\'' + p.id + '\')">刪</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+async function runAnalytics() {
+  const posts = D.posts||[];
+  if (posts.length < 3) { toast('請先新增至少 3 篇貼文數據'); return; }
+  const btn = document.getElementById('analyze-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 分析中⋯';
+  document.getElementById('analytics-summary').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在分析你的受眾數據⋯</div>';
+
+  // Pre-compute metrics
+  const byDay = {}; const byCat = {}; const byType = {reels:{likes:0,saves:0,count:0},carousel:{likes:0,saves:0,count:0}};
+  posts.forEach(p => {
+    const day = new Date(p.date).getDay();
+    const dayN = ['日','一','二','三','四','五','六'][day];
+    if (!byDay[dayN]) byDay[dayN] = {likes:0,saves:0,count:0};
+    byDay[dayN].likes += p.likes; byDay[dayN].saves += p.saves; byDay[dayN].count++;
+    if (!byCat[p.category]) byCat[p.category] = {likes:0,saves:0,count:0};
+    byCat[p.category].likes += p.likes; byCat[p.category].saves += p.saves; byCat[p.category].count++;
+    byType[p.type].likes += p.likes; byType[p.type].saves += p.saves; byType[p.type].count++;
+  });
+
+  const topCat = Object.entries(byCat).sort((a,b)=>(b[1].likes/Math.max(1,b[1].count))-(a[1].likes/Math.max(1,a[1].count)))[0]?.[0]||'';
+  const topSaveCat = Object.entries(byCat).sort((a,b)=>(b[1].saves/Math.max(1,b[1].count))-(a[1].saves/Math.max(1,a[1].count)))[0]?.[0]||'';
+  const topDay = Object.entries(byDay).sort((a,b)=>(b[1].likes/Math.max(1,b[1].count))-(a[1].likes/Math.max(1,a[1].count)))[0]?.[0]||'';
+
+  try {
+    const result = await callAI(`你是台灣塔羅占卜師的數據分析師。
+${brandCtx()}
+
+貼文數據摘要：
+- 共 ${posts.length} 篇貼文
+- 按讚最高分類：${topCat}
+- 收藏最高分類：${topSaveCat}（代表身養內容）
+- 互動最高星期：${topDay}
+- Reels 平均按讚：${byType.reels.count?Math.round(byType.reels.likes/byType.reels.count):0}，輪播平均按讚：${byType.carousel.count?Math.round(byType.carousel.likes/byType.carousel.count):0}
+
+各分類數據：
+${Object.entries(byCat).map(([k,v])=>k+'：'+v.count+'篇，平均按讚'+Math.round(v.likes/Math.max(1,v.count))+'，平均收藏'+Math.round(v.saves/Math.max(1,v.count))).join('\n')}
+
+各星期發布數據：
+${Object.entries(byDay).map(([k,v])=>'星期'+k+'：'+v.count+'篇，平均按讚'+Math.round(v.likes/Math.max(1,v.count))).join('，')}
+
+請給出受眾分析洞察，純 JSON：
+{"insights":[{"tag":"洞察標題（8字）","text":"具體分析和建議（30字內）"},{"tag":"洞察2","text":"分析2"},{"tag":"洞察3","text":"分析3"}],"top_direction":"根據數據最建議做的內容方向（20字）","next_ideas":[{"title":"根據數據建議的下一個Reels題目（你的格式）","type":"reels"},{"title":"根據數據建議的輪播題目","type":"carousel"},{"title":"建議題目3","type":"reels"}]}`);
+
+    const el = document.getElementById('analytics-summary');
+    el.innerHTML = `
+      <div class="metric-grid" style="margin-bottom:1rem">
+        <div class="mbox"><div class="mnum">${topCat||'—'}</div><div class="mlbl">按讚最高分類</div></div>
+        <div class="mbox"><div class="mnum">${topSaveCat||'—'}</div><div class="mlbl">收藏最高（身養）</div></div>
+        <div class="mbox"><div class="mnum">週${topDay||'—'}</div><div class="mlbl">最佳發布日</div></div>
+      </div>
+      ${result.insights?.map(i=>`<div class="insight-box"><div class="insight-tag">${esc(i.tag)}</div><div class="insight-txt">${esc(i.text)}</div></div>`).join('')||''}
+      ${result.top_direction?`<div style="margin:.8rem 0;padding:.7rem .9rem;background:var(--purplef);border:1px solid var(--purpleb);border-radius:3px;font-size:13px;color:var(--purple)">✦ 最建議方向：${esc(result.top_direction)}</div>`:''}
+      ${result.next_ideas?.length?`
+        <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem;margin-top:.8rem">根據數據建議的下一批題目</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${result.next_ideas.map((idea,i)=>`
+            <div class="aitem">
+              <div class="ainum">${String(i+1).padStart(2,'0')}</div>
+              <div class="aibody"><div class="aititle">${esc(idea.title)}</div></div>
+              ${typeBadge(idea.type||'reels')}
+              <button class="ai-save" id="an-${i}" onclick="saveGen('an-${i}','${encodeURIComponent(JSON.stringify({title:idea.title,type:idea.type||'reels',category:topCat||'其他',source:'數據分析'}))}')">＋ 存入</button>
+            </div>`).join('')}
+        </div>`:''
+      }`;
+  } catch(e) {
+    document.getElementById('analytics-summary').innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic;padding:.8rem">分析失敗，請重試</div>';
+  }
+  btn.disabled = false; btn.innerHTML = '✦ AI 分析我的受眾';
+}
+
+// ══════════════════════════════════════
+// FEEDBACK
+// ══════════════════════════════════════
+function addFeedback() {
+  const raw = document.getElementById('fb-input').value.trim();
+  if (!raw) { toast('請輸入回饋內容'); return; }
+  const items = raw.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  if (!D.feedbacks) D.feedbacks = [];
+  items.forEach(q => {
+    D.feedbacks.unshift({ id:gid(), text:q, source:document.getElementById('fb-src').value, category:document.getElementById('fb-cat').value, created:Date.now() });
+  });
+  document.getElementById('fb-input').value = '';
+  persist(); renderFeedbacks(); toast(`💌 已儲存 ${items.length} 則回饋`);
+}
+
+function delFeedback(id) {
+  D.feedbacks = (D.feedbacks||[]).filter(f => f.id !== id);
+  persist(); renderFeedbacks();
+}
+
+function renderFeedbacks() {
+  const el = document.getElementById('fb-list');
+  const fbs = D.feedbacks||[];
+  if (!fbs.length) { el.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--ink4);font-style:italic;font-size:13px">還沒有顧客回饋<br>貼入觀眾留言開始收集</div>'; return; }
+  const srcM = {'ig-comment':'IG留言','ig-dm':'IG私訊','line':'LINE','email':'Email/其他'};
+  el.innerHTML = fbs.map(f => `
+    <div class="fb-item">
+      <div class="fb-quote">"${esc(f.text)}"</div>
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+        <span class="badge b-cat">${esc(srcM[f.source]||f.source)}</span>
+        <span class="badge b-cat">${esc(f.category)}</span>
+        <span style="font-size:11px;color:var(--ink4);margin-left:auto">${fd(f.created)}</span>
+        <button class="btn btn-del btn-sm" onclick="delFeedback('${f.id}')">刪</button>
+      </div>
+    </div>`).join('');
+}
+
+async function analyzeFeedback() {
+  const fbs = D.feedbacks||[];
+  if (fbs.length < 2) { toast('請先新增至少 2 則回饋'); return; }
+  const btn = document.getElementById('fb-analyze-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 分析中⋯';
+  document.getElementById('fb-analysis-out').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在分析顧客情緒⋯</div>';
+  try {
+    const result = await callAI(`你是台灣塔羅占卜師的內容助理。
+${brandCtx()}
+
+以下是 ${fbs.length} 則觀眾 / 顧客回饋：
+${fbs.slice(0,30).map((f,i)=>(i+1)+'. ['+f.category+'] '+f.text).join('\n')}
+
+請分析，純 JSON 回覆：
+{"emotions":["高頻情緒詞1","詞2","詞3","詞4","詞5"],"resonance_themes":[{"theme":"最共鳴的主題","detail":"描述（15字內）"},{"theme":"主題2","detail":"描述"}],"unmet_needs":["還沒被滿足的需求1（12字）","需求2","需求3"],"inspired_ideas":[{"title":"根據回饋可以做的Reels題目","type":"reels","why":"為什麼（10字）"},{"title":"輪播題目","type":"carousel","why":"原因"},{"title":"題目3","type":"reels","why":"原因"},{"title":"題目4","type":"carousel","why":"原因"},{"title":"題目5","type":"reels","why":"原因"}]}`, 2000);
+
+    document.getElementById('fb-analysis-out').innerHTML = `
+      <div class="card" style="margin-bottom:.85rem">
+        <div class="ctitle">💌 回饋分析結果</div>
+        ${result.emotions?.length?`
+          <div style="margin-bottom:.9rem">
+            <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">觀眾高頻情緒詞</div>
+            <div>${result.emotions.map(e=>`<span class="emotion-tag et-positive">${esc(e)}</span>`).join('')}</div>
+          </div>`:''
+        }
+        ${result.resonance_themes?.length?`
+          <div style="margin-bottom:.9rem">
+            <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">最共鳴的主題</div>
+            ${result.resonance_themes.map(t=>`<div style="padding:6px 9px;background:var(--goldf);border:1px solid var(--goldb);border-radius:3px;margin-bottom:4px"><div style="font-size:12px;font-weight:500;color:var(--gold2)">${esc(t.theme)}</div><div style="font-size:12px;color:var(--ink3)">${esc(t.detail)}</div></div>`).join('')}
+          </div>`:''
+        }
+        ${result.unmet_needs?.length?`
+          <div style="margin-bottom:.9rem">
+            <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">還沒被滿足的需求（你可以去做的）</div>
+            ${result.unmet_needs.map(n=>`<div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--purple);font-size:13px">✦</span><span style="font-size:13px;color:var(--ink2)">${esc(n)}</span></div>`).join('')}
+          </div>`:''
+        }
+        ${result.inspired_ideas?.length?`
+          <div>
+            <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem">從回饋發想的題目</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              ${result.inspired_ideas.map((idea,i)=>`
+                <div class="aitem">
+                  <div class="ainum">${String(i+1).padStart(2,'0')}</div>
+                  <div class="aibody">
+                    <div class="aititle">${esc(idea.title)}</div>
+                    ${idea.why?`<div class="aisub">${esc(idea.why)}</div>`:''}
+                  </div>
+                  ${typeBadge(idea.type||'reels')}
+                  <button class="ai-save" id="fb-${i}" onclick="saveGen('fb-${i}','${encodeURIComponent(JSON.stringify({title:idea.title,type:idea.type||'reels',category:'其他',source:'回饋分析'}))}')">＋ 存入</button>
+                </div>`).join('')}
+            </div>
+          </div>`:''
+        }
+      </div>`;
+  } catch(e) {
+    document.getElementById('fb-analysis-out').innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic;padding:.8rem">分析失敗，請重試</div>';
+  }
+  btn.disabled = false; btn.innerHTML = '✦ AI 分析所有回饋';
+}
+
+// ══════════════════════════════════════
+// HOTSPOT — Built-in calendar data
+// ══════════════════════════════════════
+const SOLAR_TERMS = [
+  {m:1,d:20,name:'大寒',type:'solar'},{m:2,d:4,name:'立春',type:'solar'},{m:2,d:19,name:'雨水',type:'solar'},
+  {m:3,d:6,name:'驚蟄',type:'solar'},{m:3,d:20,name:'春分',type:'solar'},{m:4,d:5,name:'清明',type:'solar'},
+  {m:4,d:20,name:'穀雨',type:'solar'},{m:5,d:6,name:'立夏',type:'solar'},{m:5,d:21,name:'小滿',type:'solar'},
+  {m:6,d:6,name:'芒種',type:'solar'},{m:6,d:21,name:'夏至',type:'solar'},{m:7,d:7,name:'小暑',type:'solar'},
+  {m:7,d:23,name:'大暑',type:'solar'},{m:8,d:7,name:'立秋',type:'solar'},{m:8,d:23,name:'處暑',type:'solar'},
+  {m:9,d:8,name:'白露',type:'solar'},{m:9,d:23,name:'秋分',type:'solar'},{m:10,d:8,name:'寒露',type:'solar'},
+  {m:10,d:23,name:'霜降',type:'solar'},{m:11,d:7,name:'立冬',type:'solar'},{m:11,d:22,name:'小雪',type:'solar'},
+  {m:12,d:7,name:'大雪',type:'solar'},{m:12,d:22,name:'冬至',type:'solar'}
+];
+const MOON_PHASES_2025 = [
+  {y:2025,m:1,d:13,name:'滿月 摩羯座',type:'lunar'},{y:2025,m:1,d:29,name:'新月 水瓶座',type:'lunar'},
+  {y:2025,m:2,d:12,name:'滿月 獅子座',type:'lunar'},{y:2025,m:2,d:28,name:'新月 雙魚座',type:'lunar'},
+  {y:2025,m:3,d:14,name:'滿月 處女座',type:'lunar'},{y:2025,m:3,d:29,name:'新月 牡羊座',type:'lunar'},
+  {y:2025,m:4,d:13,name:'滿月 天秤座',type:'lunar'},{y:2025,m:4,d:27,name:'新月 金牛座',type:'lunar'},
+  {y:2025,m:5,d:12,name:'滿月 天蠍座',type:'lunar'},{y:2025,m:5,d:27,name:'新月 雙子座',type:'lunar'},
+  {y:2025,m:6,d:11,name:'滿月 射手座',type:'lunar'},{y:2025,m:6,d:25,name:'新月 巨蟹座',type:'lunar'},
+  {y:2025,m:7,d:10,name:'滿月 摩羯座',type:'lunar'},{y:2025,m:7,d:24,name:'新月 獅子座',type:'lunar'},
+  {y:2025,m:8,d:9,name:'滿月 水瓶座',type:'lunar'},{y:2025,m:8,d:23,name:'新月 處女座',type:'lunar'},
+  {y:2025,m:9,d:7,name:'滿月 雙魚座（月食）',type:'lunar'},{y:2025,m:9,d:21,name:'新月 處女座',type:'lunar'},
+  {y:2025,m:10,d:7,name:'滿月 牡羊座',type:'lunar'},{y:2025,m:10,d:21,name:'新月 天秤座',type:'lunar'},
+  {y:2025,m:11,d:5,name:'滿月 金牛座',type:'lunar'},{y:2025,m:11,d:20,name:'新月 天蠍座',type:'lunar'},
+  {y:2025,m:12,d:4,name:'滿月 雙子座',type:'lunar'},{y:2025,m:12,d:20,name:'新月 射手座',type:'lunar'}
+];
+const MOON_PHASES_2026 = [
+  {y:2026,m:1,d:3,name:'滿月 巨蟹座',type:'lunar'},{y:2026,m:1,d:18,name:'新月 摩羯座',type:'lunar'},
+  {y:2026,m:2,d:1,name:'滿月 獅子座',type:'lunar'},{y:2026,m:2,d:17,name:'新月 水瓶座',type:'lunar'},
+  {y:2026,m:3,d:3,name:'滿月 處女座',type:'lunar'},{y:2026,m:3,d:18,name:'新月 雙魚座（日食）',type:'lunar'},
+  {y:2026,m:4,d:1,name:'滿月 天秤座（月食）',type:'lunar'},{y:2026,m:4,d:17,name:'新月 牡羊座',type:'lunar'},
+  {y:2026,m:5,d:1,name:'滿月 天蠍座',type:'lunar'},{y:2026,m:5,d:16,name:'新月 金牛座',type:'lunar'},
+  {y:2026,m:5,d:31,name:'滿月 射手座',type:'lunar'},{y:2026,m:6,d:15,name:'新月 雙子座',type:'lunar'},
+  {y:2026,m:6,d:29,name:'滿月 摩羯座',type:'lunar'},{y:2026,m:7,d:14,name:'新月 巨蟹座',type:'lunar'},
+  {y:2026,m:7,d:29,name:'滿月 水瓶座',type:'lunar'},{y:2026,m:8,d:12,name:'新月 獅子座',type:'lunar'},
+  {y:2026,m:8,d:27,name:'滿月 雙魚座',type:'lunar'},{y:2026,m:9,d:11,name:'新月 處女座（日食）',type:'lunar'},
+  {y:2026,m:9,d:26,name:'滿月 牡羊座（月食）',type:'lunar'},{y:2026,m:10,d:10,name:'新月 天秤座',type:'lunar'},
+  {y:2026,m:10,d:25,name:'滿月 金牛座',type:'lunar'},{y:2026,m:11,d:9,name:'新月 天蠍座',type:'lunar'},
+  {y:2026,m:11,d:24,name:'滿月 雙子座',type:'lunar'},{y:2026,m:12,d:9,name:'新月 射手座',type:'lunar'},
+  {y:2026,m:12,d:23,name:'滿月 巨蟹座',type:'lunar'}
+];
+const MOON_PHASES = [...MOON_PHASES_2025, ...MOON_PHASES_2026];
+const ASTRO_EVENTS = [
+  // 2025 星座季
+  {y:2025,m:1,d:19,name:'水瓶座季開始',type:'astro'},{y:2025,m:2,d:18,name:'雙魚座季開始',type:'astro'},
+  {y:2025,m:3,d:20,name:'牡羊座季開始',type:'astro'},{y:2025,m:4,d:19,name:'金牛座季開始',type:'astro'},
+  {y:2025,m:5,d:20,name:'雙子座季開始',type:'astro'},{y:2025,m:6,d:21,name:'巨蟹座季開始',type:'astro'},
+  {y:2025,m:7,d:22,name:'獅子座季開始',type:'astro'},{y:2025,m:8,d:22,name:'處女座季開始',type:'astro'},
+  {y:2025,m:9,d:22,name:'天秤座季開始',type:'astro'},{y:2025,m:10,d:23,name:'天蠍座季開始',type:'astro'},
+  {y:2025,m:11,d:22,name:'射手座季開始',type:'astro'},{y:2025,m:12,d:21,name:'摩羯座季開始',type:'astro'},
+  // 2025 水星逆行
+  {y:2025,m:3,d:15,name:'水星逆行開始',type:'astro'},{y:2025,m:4,d:7,name:'水星順行',type:'astro'},
+  {y:2025,m:7,d:18,name:'水星逆行開始',type:'astro'},{y:2025,m:8,d:11,name:'水星順行',type:'astro'},
+  {y:2025,m:11,d:9,name:'水星逆行開始',type:'astro'},{y:2025,m:11,d:29,name:'水星順行',type:'astro'},
+  // 2026 星座季
+  {y:2026,m:1,d:20,name:'水瓶座季開始',type:'astro'},{y:2026,m:2,d:18,name:'雙魚座季開始',type:'astro'},
+  {y:2026,m:3,d:20,name:'牡羊座季開始',type:'astro'},{y:2026,m:4,d:20,name:'金牛座季開始',type:'astro'},
+  {y:2026,m:5,d:21,name:'雙子座季開始',type:'astro'},{y:2026,m:6,d:21,name:'巨蟹座季開始',type:'astro'},
+  {y:2026,m:7,d:23,name:'獅子座季開始',type:'astro'},{y:2026,m:8,d:23,name:'處女座季開始',type:'astro'},
+  {y:2026,m:9,d:23,name:'天秤座季開始',type:'astro'},{y:2026,m:10,d:23,name:'天蠍座季開始',type:'astro'},
+  {y:2026,m:11,d:22,name:'射手座季開始',type:'astro'},{y:2026,m:12,d:22,name:'摩羯座季開始',type:'astro'},
+  // 2026 水星逆行
+  {y:2026,m:2,d:25,name:'水星逆行開始',type:'astro'},{y:2026,m:3,d:20,name:'水星順行',type:'astro'},
+  {y:2026,m:6,d:29,name:'水星逆行開始',type:'astro'},{y:2026,m:7,d:23,name:'水星順行',type:'astro'},
+  {y:2026,m:10,d:24,name:'水星逆行開始',type:'astro'},{y:2026,m:11,d:13,name:'水星順行',type:'astro'},
+  // 2026 金星逆行
+  {y:2026,m:3,d:2,name:'金星逆行開始（感情大事）',type:'astro'},{y:2026,m:4,d:13,name:'金星順行',type:'astro'}
+];
+
+let hotTopics = [];
+let hotPickedTopics = [];
+
+function renderHotCal() {
+  const m = parseInt(document.getElementById('hot-month').value)+1;
+  const y = parseInt(document.getElementById('hot-year').value);
+  const customEvts = (D.customEvents||[]).filter(e=>e.m===m&&e.y===parseInt(y));
+  const all = [...SOLAR_TERMS.map(e=>({...e,y:parseInt(y)})), ...MOON_PHASES, ...ASTRO_EVENTS, ...customEvts]
+    .filter(e => e.m === m && (!e.y || e.y === parseInt(y)))
+    .sort((a,b) => a.d - b.d);
+
+  const pick = document.getElementById('hot-cal-pick');
+  pick.innerHTML = '<option value="">— 選擇日曆事件 —</option>' +
+    all.map(e => `<option value="${y}-${String(m).padStart(2,'0')}-${String(e.d).padStart(2,'0')}|${e.name}">${m}/${e.d} ${e.name}</option>`).join('');
+
+  const typeMap = {solar:'et-solar',lunar:'et-lunar',astro:'et-astro'};
+  const typeLabel = {solar:'節氣',lunar:'月相',astro:'星象'};
+  const el = document.getElementById('hot-cal-list');
+  if (!all.length) { el.innerHTML = '<div style="font-size:13px;color:var(--ink4);font-style:italic;padding:.5rem">本月無特殊事件</div>'; return; }
+  el.innerHTML = all.map(e => `
+    <div class="cal-item">
+      <div class="cal-date-badge">${m}月${e.d}日</div>
+      <div class="cal-event-name">${esc(e.name)}</div>
+      <span class="cal-event-type ${typeMap[e.type]}">${typeLabel[e.type]}</span>
+    </div>`).join('');
+}
+
+function addHotTopics() {
+  const raw = document.getElementById('hot-topics-input').value.trim();
+  if (!raw) return;
+  const topics = raw.split('\n').map(t=>t.trim()).filter(Boolean);
+  hotTopics = [...new Set([...hotTopics, ...topics])];
+  document.getElementById('hot-topics-input').value = '';
+  renderHotChips();
+}
+
+function renderHotChips() {
+  const el = document.getElementById('hot-chips');
+  el.innerHTML = hotTopics.map((t,i) => `
+    <span class="hot-chip" onclick="toggleHotTopic(${i})">
+      ${esc(t)}<span class="hot-chip-x" onclick="event.stopPropagation();hotTopics.splice(${i},1);hotPickedTopics=hotPickedTopics.filter(x=>x!==t);renderHotChips()">✕</span>
+    </span>`).join('');
+  // also update pick area
+  const pick = document.getElementById('hot-chips-pick');
+  pick.innerHTML = hotTopics.length
+    ? hotTopics.map((t,i) => `<span class="hot-chip ${hotPickedTopics.includes(t)?'selected':''}" onclick="toggleHotTopic(${i})" style="margin:3px">${esc(t)}</span>`).join('')
+    : '<span style="font-size:12px;color:var(--ink4);font-style:italic;align-self:center;padding:.3rem">先在左側加入話題</span>';
+}
+
+function toggleHotTopic(i) {
+  const t = hotTopics[i]; if (!t) return;
+  const idx = hotPickedTopics.indexOf(t);
+  if (idx>=0) hotPickedTopics.splice(idx,1); else hotPickedTopics.push(t);
+  renderHotChips();
+}
+
+async function genHotspot() {
+  const calPick = document.getElementById('hot-cal-pick').value;
+  if (!calPick && !hotPickedTopics.length) { toast('請選擇一個日曆事件或話題'); return; }
+  const genType = document.getElementById('hot-gen-type').value;
+  const cat = document.getElementById('hot-cat').value;
+  const btn = document.getElementById('hot-gen-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 發想中⋯'; }
+  const out = document.getElementById('hot-out');
+  if (out) out.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在把玄學和塔羅連結⋯</div>';
+
+  const pickerNoteH = getPickerDirs('hot-dirpick');
+  const calEvent = calPick ? calPick.split('|')[1] : '';
+  const reelsN = genType==='carousel' ? 0 : genType==='reels' ? 6 : 3;
+  const carN = genType==='reels' ? 0 : genType==='carousel' ? 6 : 3;
+  const reelsSchema = reelsN > 0
+    ? '[' + Array(reelsN).fill('{"title":"Reels題目（符合格式：最近/總覺得6-8字 或 測你8-11字）","angle":"切入角度（7字）"}').join(',') + ']'
+    : '[]';
+  const carSchema = carN > 0
+    ? '[' + Array(carN).fill('{"title":"輪播題目（12-20字有深度）","format":"教學型/故事型/清單型"}').join(',') + ']'
+    : '[]';
+
+  try {
+    const promptParts = [
+      '你是台灣塔羅占卜師的內容助理。',
+      brandCtx(),
+      pickerNoteH,
+      '發想素材：',
+      calEvent ? '- 玄學日曆事件：' + calEvent : '',
+      hotPickedTopics.length ? '- 時事話題：' + hotPickedTopics.join('、') : '',
+      '',
+      '分類：' + cat,
+      '',
+      '請把這些素材和塔羅占卜連結，生成大眾占卜題目，純 JSON 回覆：',
+      '{"connection":"這些話題和塔羅的連結切入點（20字）","reels_ideas":' + reelsSchema + ',"carousel_ideas":' + carSchema + '}'
+    ];
+    const result = await callAI(promptParts.filter(Boolean).join('\n'), 2000);
+
+    if (!out) return;
+    out.innerHTML = '';
+    const card = document.createElement('div'); card.className = 'card';
+
+    if (result.connection) {
+      const conn = document.createElement('div');
+      conn.style.cssText = 'padding:.6rem .9rem;background:var(--purplef);border:1px solid var(--purpleb);border-radius:3px;font-size:13px;color:var(--purple);margin-bottom:.9rem;font-style:italic';
+      conn.textContent = '✦ ' + result.connection;
+      card.appendChild(conn);
+    }
+
+    if (reelsN > 0 && result.reels_ideas && result.reels_ideas.length) {
+      const rh = document.createElement('div'); rh.className = 'ctitle'; rh.textContent = '🎬 Reels 題目';
+      card.appendChild(rh);
+      const rc = document.createElement('div'); rc.style.cssText = 'display:flex;flex-direction:column;gap:5px;margin-bottom:.7rem';
+      renderAIItems(rc, result.reels_ideas, 'reels', cat, 'hs-r-');
+      card.appendChild(rc);
+    }
+
+    if (carN > 0 && result.carousel_ideas && result.carousel_ideas.length) {
+      const ch = document.createElement('div'); ch.className = 'ctitle';
+      ch.style.marginTop = reelsN > 0 ? '1rem' : '0';
+      ch.textContent = '🖼 輪播題目';
+      card.appendChild(ch);
+      const cc = document.createElement('div'); cc.style.cssText = 'display:flex;flex-direction:column;gap:5px;margin-bottom:.7rem';
+      renderAIItems(cc, result.carousel_ideas, 'carousel', cat, 'hs-c-');
+      card.appendChild(cc);
+    }
+
+    out.appendChild(card);
+
+  } catch(e) {
+    const errMsg = e && e.message ? e.message : String(e);
+    if (out) out.innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic;padding:.8rem">生成失敗：' + errMsg + '</div>';
+    console.error('genHotspot error:', e);
+  }
+  if (btn) { btn.disabled = false; btn.innerHTML = '🔮 AI 生成大眾占卜題目'; }
+}
+
+
+function makePromptLines(lines) {
+  return lines.filter(function(l){ return l !== null && l !== undefined && l !== ''; }).join('\n');
+}
+
+async function genFullScript() {
+  var title = (document.getElementById('sc-title')||{}).value;
+  if (!title || !title.trim()) { toast('請輸入題目標題'); return; }
+  var message = (document.getElementById('sc-message')||{}).value || '';
+  var dur = (document.getElementById('sc-dur')||{}).value || '60';
+  var style = (document.getElementById('sc-style')||{}).value || 'direct';
+  var styleMap = {direct:'直白說話型（像朋友聊天）',story:'說故事型（情境帶入）',quiz:'互動測驗型（問觀眾問題）',teaching:'教學解說型'};
+  var btn = document.getElementById('sc-btn');
+  if (btn) { btn.disabled=true; btn.innerHTML='<span class="sp"></span> 生成中⋯'; }
+  var out = document.getElementById('script-full-out');
+  if (out) out.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在撰寫腳本⋯</div>';
+  try {
+    var midEnd = Math.floor(parseInt(dur) * 0.6);
+    var prompt = makePromptLines([
+      '你是台灣塔羅占卜師的腳本撰寫助理。',
+      brandCtx(),
+      '題目：「' + title.trim() + '」',
+      '核心訊息：' + (message.trim() || '根據題目發揮'),
+      '影片長度：' + dur + ' 秒，風格：' + (styleMap[style]||style),
+      '請寫出完整腳本，每句話都要寫出來，' + dur + ' 秒內說完。',
+      '純 JSON 回覆：{"hook":{"time":"0-3秒","lines":["開場第一句（必須在3秒內抓住注意力）"]},"build":{"time":"4-' + midEnd + '秒","lines":["中段每一句話分開列","塔羅核心解讀","具體牌義"]},"close":{"time":"收尾部分","lines":["結尾呼應開場","留下讓人回味的話"]},"cta":"最後互動引導（留言收藏分享的一句話）","notes":"拍攝技巧建議（畫面、表情、節奏）"}'
+    ]);
+    var result = await callAI(prompt, 2000);
+    currentScript = result;
+    currentScript.title = title.trim();
+    if (out) {
+      out.innerHTML = '';
+      renderScriptOut(out, result, title.trim());
+    }
+    var cc = document.getElementById('caption-card');
+    if (cc) cc.style.display = 'block';
+  } catch(e) {
+    if (out) out.innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic;padding:.8rem">生成失敗：' + (e&&e.message?e.message:String(e)) + '</div>';
+  }
+  if (btn) { btn.disabled=false; btn.innerHTML='📝 生成完整腳本'; }
+}
+
+function renderScriptOut(container, result, title) {
+  var card = document.createElement('div'); card.className = 'card';
+  var ct = document.createElement('div'); ct.className = 'ctitle'; ct.textContent = '📝 完整腳本 — ' + title;
+  card.appendChild(ct);
+
+  function addSec(tag, color, time, lines) {
+    var sec = document.createElement('div'); sec.className = 'script-sec';
+    var stag = document.createElement('div'); stag.className = 'script-tag';
+    stag.style.color = color; stag.textContent = tag + ' ' + (time||'');
+    sec.appendChild(stag);
+    (lines||[]).forEach(function(line) {
+      var row = document.createElement('div'); row.className = 'script-line'; row.textContent = line;
+      sec.appendChild(row);
+    });
+    card.appendChild(sec);
+  }
+
+  addSec('🎬 開場（前 3 秒）', 'var(--red)', result.hook&&result.hook.time, result.hook&&result.hook.lines);
+  addSec('📖 中段內容', 'var(--gold)', result.build&&result.build.time, result.build&&result.build.lines);
+  addSec('✨ 結尾', 'var(--teal)', result.close&&result.close.time, result.close&&result.close.lines);
+
+  if (result.cta) {
+    var ctaBox = document.createElement('div');
+    ctaBox.style.cssText = 'padding:.7rem .9rem;background:var(--purplef);border:1px solid var(--purpleb);border-radius:3px;margin-bottom:.6rem';
+    var ctaTag = document.createElement('div');
+    ctaTag.style.cssText = 'font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:.3rem'; ctaTag.textContent = '💬 互動引導';
+    var ctaTxt = document.createElement('div');
+    ctaTxt.style.cssText = 'font-size:14px;color:var(--ink2)'; ctaTxt.textContent = result.cta;
+    ctaBox.appendChild(ctaTag); ctaBox.appendChild(ctaTxt); card.appendChild(ctaBox);
+  }
+  if (result.notes) {
+    var note = document.createElement('div');
+    note.style.cssText = 'font-size:12px;color:var(--ink3);font-style:italic;padding:.5rem 0'; note.textContent = '📷 ' + result.notes;
+    card.appendChild(note);
+  }
+
+  var btnRow = document.createElement('div'); btnRow.style.cssText = 'margin-top:.9rem;display:flex;gap:8px;flex-wrap:wrap';
+  var copyBtn = document.createElement('button'); copyBtn.className = 'copy-btn'; copyBtn.textContent = '複製全文腳本';
+  copyBtn.onclick = function() {
+    if (!currentScript) return;
+    var lines = [currentScript.title, '', '【開場】']
+      .concat(currentScript.hook && currentScript.hook.lines || [])
+      .concat(['', '【中段】'])
+      .concat(currentScript.build && currentScript.build.lines || [])
+      .concat(['', '【結尾】'])
+      .concat(currentScript.close && currentScript.close.lines || [])
+      .concat(['', '【CTA】', currentScript.cta || '']);
+    navigator.clipboard.writeText(lines.join('\n')).then(function(){ toast('✦ 腳本已複製到剪貼簿'); });
+  };
+  var saveBtn = document.createElement('button'); saveBtn.className = 'btn btn-gold btn-sm'; saveBtn.textContent = '＋ 題目存入靈感庫';
+  saveBtn.onclick = function() {
+    var t = currentScript && currentScript.title;
+    if (!t || D.ideas.some(function(i){ return i.title === t; })) { toast('已存過這個題目'); return; }
+    D.ideas.unshift({id:gid(),title:t,type:'reels',category:'其他',source:'腳本工具',status:'draft',note:'',created:Date.now()});
+    persist(); updateBadges(); toast('✦ 已存入靈感庫');
+  };
+  btnRow.appendChild(copyBtn); btnRow.appendChild(saveBtn); card.appendChild(btnRow);
+  container.appendChild(card);
+}
+
+async function genCaption() {
+  if (!currentScript) { toast('請先生成腳本'); return; }
+  var capStyle = (document.getElementById('cap-style')||{}).value || 'casual';
+  var hashN = (document.getElementById('cap-hash')||{}).value || '15';
+  var btn = document.getElementById('cap-btn');
+  if (btn) { btn.disabled=true; btn.innerHTML='<span class="sp"></span> 生成中⋯'; }
+  var styleMap = {casual:'輕鬆口語，像朋友說話',mysterious:'帶點神秘感，讓人想繼續看',warm:'溫暖療癒，讓人感覺被理解',direct:'直白有力，一句話說清楚'};
+  var buildLines = (currentScript.build && currentScript.build.lines || []).slice(0,3).join('、');
+  var hashNote = hashN !== '0' ? '結尾加上 ' + hashN + ' 個相關 hashtag（混合中英文）' : '不加 hashtag';
+  try {
+    var prompt = makePromptLines([
+      '你是台灣塔羅占卜師的內容助理。',
+      brandCtx(),
+      '這是一個 Reels，題目是「' + currentScript.title + '」。',
+      '腳本重點：' + buildLines,
+      '請生成 IG 貼文說明文字（文字下欄）：',
+      '- 風格：' + (styleMap[capStyle]||capStyle),
+      '- 長度：150-250字繁體中文',
+      '- ' + hashNote,
+      '- 符合品牌語氣，避免禁用詞',
+      '純 JSON 回覆：{"caption":"完整說明文字（含hashtag）"}'
+    ]);
+    var result = await callAI(prompt, 1200);
+    var out = document.getElementById('caption-out'); if (!out) return;
+    out.innerHTML = '';
+    var capDiv = document.createElement('div'); capDiv.className = 'caption-out'; capDiv.textContent = result.caption || '';
+    var copyBtn2 = document.createElement('button'); copyBtn2.className = 'copy-btn'; copyBtn2.style.marginTop = '.6rem'; copyBtn2.textContent = '複製文案';
+    copyBtn2.onclick = function() { navigator.clipboard.writeText(capDiv.textContent).then(function(){ toast('✦ 文案已複製'); }); };
+    out.appendChild(capDiv); out.appendChild(copyBtn2);
+  } catch(e) {
+    var out2 = document.getElementById('caption-out');
+    if (out2) out2.innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic">生成失敗，請重試</div>';
+  }
+  if (btn) { btn.disabled=false; btn.innerHTML='🎤 生成文字下欄'; }
+}
+
+// ═══════════════════════════════════
+// QUARTERLY STRATEGY
+// ═══════════════════════════════════
+async function genQuarterly() {
+  var quarter = (document.getElementById('q-quarter')||{}).value || 'Q2 2026（4–6月）';
+  var focus = (document.getElementById('q-focus')||{}).value || 'balanced';
+  var goal = ((document.getElementById('q-goal')||{}).value || '').trim();
+  var focusMap = {growth:'擴大觸及與漲粉',conversion:'提高諮詢轉換率',brand:'強化品牌定位',balanced:'均衡發展'};
+  var btn = document.getElementById('q-btn');
+  if (btn) { btn.disabled=true; btn.innerHTML='<span class="sp"></span> 生成策略報告⋯'; }
+  var out = document.getElementById('quarterly-out');
+  if (out) out.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在整合你的所有數據⋯這需要一點時間</div>';
+  var posts = D.posts || [];
+  var ideas = D.ideas || [];
+  var fbs = D.feedbacks || [];
+  var cats = {};
+  posts.forEach(function(p){ cats[p.category] = (cats[p.category]||0)+1; });
+  var topCatEntry = Object.entries(cats).sort(function(a,b){ return b[1]-a[1]; })[0];
+  var topCat = topCatEntry ? topCatEntry[0] : '未知';
+  var convCount = posts.filter(function(p){ return p.converted === 'yes'; }).length;
+  try {
+    var prompt = makePromptLines([
+      '你是台灣塔羅占卜師的策略顧問。',
+      brandCtx(),
+      '目標季度：' + quarter,
+      '策略重點：' + (focusMap[focus]||focus),
+      '本季目標：' + (goal || '未指定'),
+      '現有數據摘要：靈感庫 ' + ideas.length + ' 個題目，已發布 ' + posts.length + ' 篇（帶來諮詢 ' + convCount + ' 篇），觀眾回饋 ' + fbs.length + ' 則，最多發的分類：' + topCat,
+      '請生成完整季度策略報告，純 JSON 回覆：',
+      '{"overview":"核心策略方向（30字）","pillars":[{"name":"支柱1名稱（6字）","desc":"說明（20字）","action":"具體執行方式（20字）"},{"name":"支柱2","desc":"說明","action":"執行"},{"name":"支柱3","desc":"說明","action":"執行"}],"monthly":[{"month":"第一個月","focus":"重點（10字）","topics":["主題1","主題2","主題3"],"reels_target":4,"carousel_target":2},{"month":"第二個月","focus":"重點","topics":["主題1","主題2","主題3"],"reels_target":4,"carousel_target":2},{"month":"第三個月","focus":"重點","topics":["主題1","主題2","主題3"],"reels_target":4,"carousel_target":2}],"kpis":["指標1","指標2","指標3"],"risks":["風險1（15字）","風險2"]}'
+    ]);
+    var result = await callAI(prompt, 3000);
+    if (!out) return;
+    out.innerHTML = '';
+    var card = document.createElement('div'); card.className = 'card';
+    var ct = document.createElement('div'); ct.className = 'ctitle'; ct.textContent = '🎯 ' + quarter + ' 策略報告';
+    card.appendChild(ct);
+
+    if (result.overview) {
+      var ov = document.createElement('div');
+      ov.style.cssText = 'padding:.8rem 1rem;background:var(--goldf);border:1px solid var(--goldb);border-radius:3px;font-size:14px;color:var(--gold2);margin-bottom:1rem;font-family:\'Cormorant Garamond\',serif;font-style:italic';
+      ov.textContent = result.overview; card.appendChild(ov);
+    }
+    if (result.pillars && result.pillars.length) {
+      var plbl = document.createElement('div');
+      plbl.style.cssText = 'font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.6rem'; plbl.textContent = '三大策略支柱';
+      card.appendChild(plbl);
+      var pgrid = document.createElement('div'); pgrid.className = 'q-grid';
+      result.pillars.forEach(function(p) {
+        var pbox = document.createElement('div'); pbox.className = 'q-pillar';
+        var ph = document.createElement('div'); ph.className = 'q-pillar-h'; ph.textContent = '✦ ' + p.name;
+        var pd = document.createElement('div'); pd.style.cssText = 'font-size:13px;color:var(--ink3);margin-bottom:.4rem'; pd.textContent = p.desc;
+        var pa = document.createElement('div'); pa.style.cssText = 'font-size:12px;color:var(--teal);font-style:italic'; pa.textContent = '→ ' + p.action;
+        pbox.appendChild(ph); pbox.appendChild(pd); pbox.appendChild(pa); pgrid.appendChild(pbox);
+      });
+      card.appendChild(pgrid);
+    }
+    if (result.monthly && result.monthly.length) {
+      var mlbl = document.createElement('div');
+      mlbl.style.cssText = 'font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:.9rem 0 .6rem'; mlbl.textContent = '三個月執行計畫';
+      card.appendChild(mlbl);
+      result.monthly.forEach(function(m) {
+        var mbox = document.createElement('div'); mbox.className = 'q-month';
+        var mh = document.createElement('div'); mh.className = 'q-month-h'; mh.textContent = m.month;
+        var mf = document.createElement('div');
+        mf.style.cssText = 'font-size:12px;color:var(--purple);font-style:italic;margin-bottom:.4rem';
+        mf.textContent = '重點：' + m.focus + ' · 目標 Reels ' + (m.reels_target||0) + ' + 輪播 ' + (m.carousel_target||0) + ' 篇';
+        var mt = document.createElement('div');
+        mt.style.cssText = 'font-size:13px;color:var(--ink2);line-height:1.7';
+        mt.textContent = (m.topics||[]).map(function(t){ return '・' + t; }).join('　');
+        mbox.appendChild(mh); mbox.appendChild(mf); mbox.appendChild(mt); card.appendChild(mbox);
+      });
+    }
+    if (result.kpis && result.kpis.length) {
+      var kbox = document.createElement('div');
+      kbox.style.cssText = 'margin-top:.9rem;padding:.8rem 1rem;background:var(--tealf);border:1px solid var(--tealb);border-radius:3px';
+      var klbl = document.createElement('div');
+      klbl.style.cssText = 'font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem'; klbl.textContent = '追蹤指標';
+      kbox.appendChild(klbl);
+      result.kpis.forEach(function(k) {
+        var krow = document.createElement('div'); krow.style.cssText = 'font-size:13px;color:var(--ink2);padding:3px 0'; krow.textContent = '✓ ' + k; kbox.appendChild(krow);
+      });
+      card.appendChild(kbox);
+    }
+    if (result.risks && result.risks.length) {
+      var rbox = document.createElement('div');
+      rbox.style.cssText = 'margin-top:.7rem;padding:.8rem 1rem;background:var(--redf);border:1px solid var(--redb);border-radius:3px';
+      var rlbl = document.createElement('div');
+      rlbl.style.cssText = 'font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:.5rem'; rlbl.textContent = '注意風險';
+      rbox.appendChild(rlbl);
+      result.risks.forEach(function(r) {
+        var rrow = document.createElement('div'); rrow.style.cssText = 'font-size:13px;color:rgba(220,160,160,.9);padding:3px 0'; rrow.textContent = '⚠ ' + r; rbox.appendChild(rrow);
+      });
+      card.appendChild(rbox);
+    }
+    var rebtn = document.createElement('button'); rebtn.className = 'btn btn-ghost btn-sm'; rebtn.style.marginTop = '.9rem'; rebtn.textContent = '↺ 重新生成'; rebtn.onclick = genQuarterly;
+    card.appendChild(rebtn);
+    out.appendChild(card);
+  } catch(e) {
+    if (out) out.innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic;padding:.8rem">生成失敗：' + (e&&e.message?e.message:String(e)) + '</div>';
+  }
+  if (btn) { btn.disabled=false; btn.innerHTML='🎯 生成季度策略報告'; }
+}
+
+// ═══════════════════════════════════
+// GAP DETECTION
+// ═══════════════════════════════════
+function runGapDetection() {
+  var posts = D.posts || [];
+  var threshold = parseInt((document.getElementById('gap-threshold')||{}).value || '14');
+  var el = document.getElementById('gap-out'); if (!el) return;
+  if (!posts.length) { el.innerHTML = '<div style="font-size:13px;color:var(--ink4);font-style:italic">還沒有貼文數據</div>'; return; }
+  var now = Date.now();
+  var cats = ['感情','事業','財運','教學','月運','療癒','自我成長'];
+  var lastByCat = {};
+  posts.forEach(function(p) {
+    var ts = new Date(p.date).getTime();
+    if (!lastByCat[p.category] || ts > lastByCat[p.category]) lastByCat[p.category] = ts;
+  });
+  var frag = document.createDocumentFragment();
+  cats.map(function(cat) {
+    var last = lastByCat[cat];
+    if (!last) return {cat:cat, days:999, has:false};
+    return {cat:cat, days:Math.floor((now-last)/86400000), has:true};
+  }).sort(function(a,b){ return b.days - a.days; })
+  .forEach(function(g) {
+    var row = document.createElement('div');
+    if (!g.has || g.days >= threshold) {
+      row.className = 'gap-alert';
+      row.innerHTML = '<div style="width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0"></div><div style="font-size:13px;color:rgba(220,160,160,.9);flex:1">' + esc(g.cat) + (g.has ? '' : ' — 從未發布') + '</div><div style="font-size:11px;color:var(--red)">' + (g.has ? g.days+'天未發' : '—') + '</div>';
+    } else {
+      row.className = 'gap-ok';
+      row.innerHTML = '<div style="width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0"></div><div style="font-size:13px;color:var(--teal);flex:1">' + esc(g.cat) + '</div><div style="font-size:11px;color:var(--teal)">' + g.days + '天前</div>';
+    }
+    frag.appendChild(row);
+  });
+  el.innerHTML = ''; el.appendChild(frag);
+}
+
+// ═══════════════════════════════════
+// REUSE SUGGESTIONS
+// ═══════════════════════════════════
+function renderReusePicker() {
+  var sel = document.getElementById('reuse-pick'); if (!sel) return;
+  sel.innerHTML = '<option value="">— 選擇貼文 —</option>';
+  (D.posts||[]).forEach(function(p) {
+    var o = document.createElement('option'); o.value = p.id;
+    o.textContent = p.title.slice(0,30) + ' (' + p.date + ')';
+    sel.appendChild(o);
+  });
+}
+
+async function genReuse() {
+  var id = (document.getElementById('reuse-pick')||{}).value;
+  if (!id) { toast('請選擇一篇貼文'); return; }
+  var post = (D.posts||[]).find(function(p){ return p.id === id; }); if (!post) return;
+  var btn = document.getElementById('reuse-btn');
+  if (btn) { btn.disabled=true; btn.innerHTML='<span class="sp"></span> 發想中⋯'; }
+  var out = document.getElementById('reuse-out');
+  if (out) out.innerHTML = '<div style="font-size:13px;color:var(--ink4);font-style:italic">AI 正在發想⋯</div>';
+  try {
+    var prompt = makePromptLines([
+      '你是台灣塔羅占卜師的內容助理。',
+      brandCtx(),
+      '這是一篇舊貼文：',
+      '題目：' + post.title,
+      '類型：' + (post.type==='reels'?'Reels':'輪播') + '，分類：' + post.category,
+      '按讚：' + post.likes + '，收藏：' + post.saves + '，帶來諮詢：' + (post.converted==='yes'?'是':'否'),
+      '請建議 3 種「用新角度再發一次」的方式，純 JSON 回覆：',
+      '{"reuses":[{"angle":"新切入角度（8字）","title":"新題目（符合你的格式）","type":"reels或carousel","reason":"為什麼換這個角度（12字）"},{"angle":"角度2","title":"題目2","type":"reels","reason":"原因2"},{"angle":"角度3","title":"題目3","type":"carousel","reason":"原因3"}]}'
+    ]);
+    var result = await callAI(prompt, 1200);
+    if (out) {
+      out.innerHTML = '';
+      if (result.reuses && result.reuses.length) {
+        var saved = new Set(D.ideas.map(function(i){ return i.title; }));
+        result.reuses.forEach(function(r, i) {
+          var row = document.createElement('div'); row.className = 'aitem';
+          var num = document.createElement('div'); num.className = 'ainum'; num.textContent = String(i+1).padStart(2,'0');
+          var body = document.createElement('div'); body.className = 'aibody';
+          var tit = document.createElement('div'); tit.className = 'aititle'; tit.textContent = r.title;
+          var sub = document.createElement('div'); sub.className = 'aisub'; sub.textContent = r.angle + ' — ' + r.reason;
+          body.appendChild(tit); body.appendChild(sub);
+          var badge = document.createElement('span');
+          badge.className = 'badge ' + (r.type==='reels'?'b-r':'b-c');
+          badge.textContent = r.type==='reels'?'🎬 Reels':'🖼 輪播';
+          var isSaved = saved.has(r.title);
+          var savBtn = document.createElement('button');
+          savBtn.className = 'ai-save' + (isSaved?' saved':'');
+          savBtn.textContent = isSaved ? '✓ 已存' : '＋ 存入';
+          savBtn.onclick = (function(title, type, cat, btn2) { return function() {
+            if (D.ideas.some(function(x){ return x.title===title; })) { toast('已存過這個題目'); return; }
+            D.ideas.unshift({id:gid(),title:title,type:type,category:cat,source:'內容再利用',status:'pending',note:'',created:Date.now()});
+            persist(); updateBadges(); btn2.textContent='✓ 已存'; btn2.classList.add('saved'); toast('✦ 已存入靈感庫');
+          }; })(r.title, r.type||'reels', post.category, savBtn);
+          row.appendChild(num); row.appendChild(body); row.appendChild(badge); row.appendChild(savBtn);
+          out.appendChild(row);
+        });
+      } else {
+        out.innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic">生成失敗，請重試</div>';
+      }
+    }
+  } catch(e) {
+    if (out) out.innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic">生成失敗，請重試</div>';
+  }
+  if (btn) { btn.disabled=false; btn.innerHTML='✦ AI 建議新角度再發'; }
+}
+
+// ═══════════════════════════════════
+// CUSTOM CALENDAR EVENTS
+// ═══════════════════════════════════
+function addCustomEvent() {
+  var date = ((document.getElementById('ce-date')||{}).value||'').trim();
+  var name = ((document.getElementById('ce-name')||{}).value||'').trim();
+  var type = (document.getElementById('ce-type')||{}).value || 'solar';
+  if (!date || !name) { toast('請填入日期和事件名稱'); return; }
+  var parts = date.split('-');
+  if (parts.length < 3) { toast('日期格式請用 YYYY-MM-DD'); return; }
+  if (!D.customEvents) D.customEvents = [];
+  D.customEvents.push({id:gid(), y:parseInt(parts[0]), m:parseInt(parts[1]), d:parseInt(parts[2]), name:name, type:type, created:Date.now()});
+  var di = document.getElementById('ce-date'); if (di) di.value = '';
+  var ni = document.getElementById('ce-name'); if (ni) ni.value = '';
+  persist(); renderCustomEvents(); renderHotCal(); toast('✦ 自訂事件已新增');
+}
+
+function delCustomEvent(id) {
+  D.customEvents = (D.customEvents||[]).filter(function(e){ return e.id !== id; });
+  persist(); renderCustomEvents(); renderHotCal();
+}
+
+function renderCustomEvents() {
+  var el = document.getElementById('custom-events-list'); if (!el) return;
+  var events = D.customEvents || [];
+  if (!events.length) { el.innerHTML = '<div style="font-size:12px;color:var(--ink4);font-style:italic;padding:.3rem 0">還沒有自訂事件</div>'; return; }
+  var typeL = {solar:'節氣',lunar:'月相',astro:'星象',custom:'自訂'};
+  var frag = document.createDocumentFragment();
+  events.slice().sort(function(a,b){ return a.y*10000+a.m*100+a.d - (b.y*10000+b.m*100+b.d); })
+  .forEach(function(e) {
+    var row = document.createElement('div'); row.className = 'custom-evt';
+    var dt = document.createElement('span'); dt.style.cssText = 'font-size:12px;color:var(--gold2);min-width:80px'; dt.textContent = e.y+'/'+e.m+'/'+e.d;
+    var nm = document.createElement('span'); nm.style.cssText = 'font-size:13px;color:var(--ink2);flex:1'; nm.textContent = e.name;
+    var tp = document.createElement('span'); tp.className = 'badge b-cat'; tp.style.fontSize = '10px'; tp.textContent = typeL[e.type]||e.type;
+    var delbtn = document.createElement('button'); delbtn.className = 'btn btn-del btn-sm'; delbtn.textContent = '刪';
+    delbtn.onclick = (function(id){ return function(){ delCustomEvent(id); }; })(e.id);
+    row.appendChild(dt); row.appendChild(nm); row.appendChild(tp); row.appendChild(delbtn); frag.appendChild(row);
+  });
+  el.innerHTML = ''; el.appendChild(frag);
+}
+
+async function genYearCalendar() {
+  var year = parseInt((document.getElementById('ai-year-select')||{}).value || '2027');
+  var btn = document.getElementById('ai-year-btn');
+  if (btn) { btn.disabled=true; btn.innerHTML='<span class="sp"></span> 生成中⋯'; }
+  try {
+    var prompt = makePromptLines([
+      '請列出 ' + year + ' 年完整的玄學重要日期，包含：',
+      '1. 24節氣（精確日期）',
+      '2. 每月新月和滿月（精確日期和星座）',
+      '3. 重要星象：水星逆行、金星逆行、木星換座等',
+      '4. 重要節日：情人節、七夕、農曆新年、鬼月開始結束等',
+      '只回覆 JSON，月份和日期都是數字：',
+      '{"events":[{"m":月份數字,"d":日期數字,"name":"事件名稱","type":"solar或lunar或astro"}]}'
+    ]);
+    var result = await callAI(prompt, 3000);
+    if (!D.customEvents) D.customEvents = [];
+    var added = 0;
+    (result.events||[]).forEach(function(e) {
+      if (!D.customEvents.some(function(ce){ return ce.y===year && ce.m===e.m && ce.d===e.d && ce.name===e.name; })) {
+        D.customEvents.push({id:gid(), y:year, m:e.m, d:e.d, name:e.name, type:e.type||'solar', created:Date.now()});
+        added++;
+      }
+    });
+    persist(); renderCustomEvents(); renderHotCal();
+    toast('✦ 已生成 ' + added + ' 個 ' + year + ' 年玄學事件');
+  } catch(e) {
+    toast('生成失敗，請重試');
+  }
+  if (btn) { btn.disabled=false; btn.innerHTML='✦ AI 生成整年玄學日曆'; }
+}
+
+
+// ═══════════════════════════════════
+// QUICK CAPTURE
+// ═══════════════════════════════════
+function toggleQC() {
+  const m = document.getElementById('qc-modal');
+  if (!m) return;
+  const isOpen = m.classList.contains('open');
+  m.classList.toggle('open');
+  if (!isOpen) {
+    const t = document.getElementById('qc-text');
+    if (t) { t.value = ''; setTimeout(function(){ t.focus(); }, 50); }
+  }
+}
+
+function saveQC() {
+  const text = (document.getElementById('qc-text')||{}).value;
+  if (!text || !text.trim()) { toast('請輸入想法'); return; }
+  const type = (document.getElementById('qc-type')||{}).value || 'reels';
+  const cat = (document.getElementById('qc-cat')||{}).value || '其他';
+  D.ideas.unshift({
+    id: gid(), title: text.trim(), type: type, category: cat,
+    source: '快速捕捉', status: 'pending', note: '', created: Date.now()
+  });
+  persist(); updateBadges(); renderIdeas();
+  toggleQC();
+  toast('✦ 靈感已存入庫');
+}
+
+// Close QC modal when clicking outside
+document.addEventListener('click', function(e) {
+  const modal = document.getElementById('qc-modal');
+  const fab = document.querySelector('.qc-fab');
+  if (modal && modal.classList.contains('open') && !modal.contains(e.target) && e.target !== fab) {
+    modal.classList.remove('open');
+  }
+});
+
+// ═══════════════════════════════════
+// FEELING PICKER
+// ═══════════════════════════════════
+function pickFeel(btn, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const feelMap = {fire:'sel-fire', good:'sel-good', ok:'sel-ok', dm:'sel-dm'};
+  // Deselect all in this container
+  container.querySelectorAll('.feel-chip').forEach(function(b) {
+    b.className = 'feel-chip';
+  });
+  // Select clicked
+  const cls = feelMap[btn.dataset.feel];
+  if (cls) btn.classList.add(cls);
+  btn.dataset.selected = '1';
+}
+
+function getSelectedFeel(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return '';
+  const sel = container.querySelector('.feel-chip[data-selected="1"]');
+  return sel ? sel.dataset.feel : '';
+}
+
+function resetFeel(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.querySelectorAll('.feel-chip').forEach(function(b) {
+    b.className = 'feel-chip';
+    delete b.dataset.selected;
+  });
+}
+
+// ═══════════════════════════════════
+// COUNTDOWN
+// ═══════════════════════════════════
+function renderCountdown() {
+  const el = document.getElementById('countdown-list');
+  if (!el) return;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const upcoming = [];
+  // Look ahead 14 days
+  for (let i = 0; i <= 14; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+    const key = y + '-' + String(m+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    const sched = D.schedule[key] || [];
+    sched.forEach(function(s) {
+      if (!s.done) upcoming.push({ days: i, date: key, title: s.title, type: s.type });
+    });
+  }
+  if (!upcoming.length) {
+    el.innerHTML = '<div style="font-size:13px;color:var(--ink4);font-style:italic">未來 14 天沒有排程</div>';
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  upcoming.slice(0,6).forEach(function(item) {
+    const row = document.createElement('div'); row.className = 'cd-item';
+    const dayEl = document.createElement('div');
+    dayEl.className = 'cd-days' + (item.days === 0 ? ' today' : item.days === 1 ? ' tomorrow' : '');
+    dayEl.innerHTML = item.days === 0
+      ? '<div style="font-size:10px;letter-spacing:.06em;color:var(--red)">今天</div>'
+      : item.days === 1
+      ? '<div style="font-size:10px;letter-spacing:.06em;color:var(--teal)">明天</div>'
+      : '<div style="font-size:10px;letter-spacing:.06em;color:var(--ink4)">還有</div><div>' + item.days + '天</div>';
+    const titleEl = document.createElement('div'); titleEl.className = 'cd-title'; titleEl.textContent = item.title;
+    const badge = document.createElement('span'); badge.className = 'cd-type-badge';
+    badge.innerHTML = item.type === 'reels'
+      ? '<span class="badge b-r" style="font-size:10px">🎬</span>'
+      : '<span class="badge b-c" style="font-size:10px">🖼</span>';
+    row.appendChild(dayEl); row.appendChild(titleEl); row.appendChild(badge);
+    frag.appendChild(row);
+  });
+  el.innerHTML = '';
+  el.appendChild(frag);
+  if (upcoming.length > 6) {
+    const more = document.createElement('div');
+    more.style.cssText = 'font-size:12px;color:var(--ink4);font-style:italic;text-align:center;padding:.3rem 0';
+    more.textContent = '⋯ 還有 ' + (upcoming.length - 6) + ' 個排程';
+    el.appendChild(more);
+  }
+  // Update sidebar
+  const scd = document.getElementById('sidebar-cd');
+  const scdi = document.getElementById('sidebar-cd-item');
+  if (scd && scdi && upcoming.length > 0) {
+    scd.style.display = 'block';
+    const next = upcoming[0];
+    const dayLabel = next.days === 0 ? '今天' : next.days === 1 ? '明天' : next.days + '天後';
+    scdi.innerHTML = '<span style="color:' + (next.days===0?'var(--red)':next.days===1?'var(--teal)':'var(--gold2)') + '">' + dayLabel + '</span> ' + esc(next.title.slice(0,16)) + (next.title.length>16?'⋯':'');
+  } else if (scd) {
+    scd.style.display = 'none';
+  }
+}
+
+// ═══════════════════════════════════
+// COMBO PACK GENERATION
+// ═══════════════════════════════════
+async function genCombo() {
+  const theme = (document.getElementById('combo-theme')||{}).value;
+  if (!theme || !theme.trim()) { toast('請輸入主題或節點'); return; }
+  const days = (document.getElementById('combo-days')||{}).value || '7';
+  const cat = (document.getElementById('combo-cat')||{}).value || '感情';
+  const btn = document.getElementById('combo-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="sp"></span> 生成組合中⋯'; }
+  const out = document.getElementById('combo-out');
+  if (out) out.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink4);font-size:13px;font-style:italic">AI 正在設計你的內容組合⋯</div>';
+
+  const weekCount = parseInt(days) / 7;
+  const itemCount = weekCount * 3;
+
+  try {
+    const promptParts = [
+      '你是台灣塔羅占卜師的內容策略師。',
+      brandCtx(),
+      '主題：「' + theme.trim() + '」，分類：' + cat,
+      '請設計一個 ' + days + ' 天（' + weekCount + ' 週）的內容發布組合，共 ' + itemCount + ' 篇，三種角色搭配：',
+      '- 暖身型 Reels（情緒共鳴，讓人代入，Reels 格式 6-11字）',
+      '- 深度輪播（有料、讓人收藏，12-20字）',
+      '- 互動型 Reels（引發留言或分享，Reels 格式 6-11字）',
+      '',
+      '純 JSON 回覆：',
+      '{"theme_hook":"這個組合的核心吸引力（20字）","weeks":[{"week":1,"items":[{"day":"Day 1","role":"暖身型Reels","type":"reels","title":"題目"},{"day":"Day 3","role":"深度輪播","type":"carousel","title":"題目"},{"day":"Day 5","role":"互動型Reels","type":"reels","title":"題目"}]}]}'
+    ];
+    const result = await callAI(promptParts.join('\n'), 2000);
+    if (!out) return;
+    out.innerHTML = '';
+
+    if (result.theme_hook) {
+      const hook = document.createElement('div');
+      hook.style.cssText = 'padding:.65rem .9rem;background:var(--goldf);border:1px solid var(--goldb);border-radius:3px;font-size:13px;color:var(--gold2);font-style:italic;margin-bottom:.75rem';
+      hook.textContent = '✦ ' + result.theme_hook;
+      out.appendChild(hook);
+    }
+
+    (result.weeks || []).forEach(function(week) {
+      const card = document.createElement('div'); card.className = 'combo-card';
+      const wh = document.createElement('div'); wh.className = 'combo-week-h';
+      wh.innerHTML = '<span style="color:var(--ink4);font-size:12px">Week</span> ' + week.week;
+      card.appendChild(wh);
+
+      (week.items || []).forEach(function(item) {
+        const row = document.createElement('div'); row.className = 'combo-item';
+        const dayEl = document.createElement('div'); dayEl.className = 'combo-day'; dayEl.textContent = item.day;
+        const roleEl = document.createElement('span');
+        const roleClass = item.role && item.role.includes('暖身') ? 'combo-role role-warm'
+          : item.role && item.role.includes('深度') ? 'combo-role role-deep'
+          : 'combo-role role-engage';
+        roleEl.className = roleClass; roleEl.textContent = item.role || '';
+        const body = document.createElement('div'); body.className = 'aibody';
+        const titleEl = document.createElement('div'); titleEl.className = 'aititle'; titleEl.textContent = item.title || '';
+        body.appendChild(titleEl);
+
+        const saved = D.ideas.some(function(i){ return i.title === item.title; });
+        const saveBtn = document.createElement('button');
+        saveBtn.className = 'ai-save' + (saved ? ' saved' : '');
+        saveBtn.textContent = saved ? '✓ 已存' : '＋ 存入';
+        saveBtn.onclick = (function(item, btn) { return function() {
+          if (D.ideas.some(function(i){ return i.title === item.title; })) { toast('已存過'); return; }
+          D.ideas.unshift({id:gid(), title:item.title, type:item.type||'reels', category:cat, source:'組合包', status:'pending', note:item.role||'', created:Date.now()});
+          persist(); updateBadges();
+          btn.textContent = '✓ 已存'; btn.classList.add('saved');
+          toast('✦ 已存入靈感庫');
+        }; })(item, saveBtn);
+
+        const typeEl = document.createElement('span');
+        typeEl.innerHTML = item.type === 'reels'
+          ? '<span class="badge b-r" style="font-size:10px">🎬</span>'
+          : '<span class="badge b-c" style="font-size:10px">🖼</span>';
+
+        row.appendChild(dayEl);
+        const inner = document.createElement('div'); inner.style.cssText = 'flex:1;display:flex;align-items:flex-start;gap:7px';
+        inner.appendChild(roleEl); inner.appendChild(body);
+        row.appendChild(inner); row.appendChild(typeEl); row.appendChild(saveBtn);
+        card.appendChild(row);
+      });
+
+      // Save all button for this week
+      const saveAll = document.createElement('button');
+      saveAll.className = 'btn btn-out btn-sm'; saveAll.style.marginTop = '.6rem';
+      saveAll.textContent = '全部存入靈感庫';
+      saveAll.onclick = (function(items, cat) { return function() {
+        let added = 0;
+        items.forEach(function(item) {
+          if (!D.ideas.some(function(i){ return i.title === item.title; })) {
+            D.ideas.unshift({id:gid(), title:item.title, type:item.type||'reels', category:cat, source:'組合包', status:'pending', note:item.role||'', created:Date.now()});
+            added++;
+          }
+        });
+        persist(); updateBadges(); renderIdeas(); toast('✦ 已存入 ' + added + ' 個題目');
+      }; })(week.items || [], cat);
+      card.appendChild(saveAll);
+      out.appendChild(card);
+    });
+  } catch(e) {
+    if (out) out.innerHTML = '<div style="color:var(--red);font-size:13px;font-style:italic;padding:.8rem">生成失敗：' + (e&&e.message?e.message:String(e)) + '</div>';
+  }
+  if (btn) { btn.disabled = false; btn.innerHTML = '📦 生成本週組合包'; }
+}
+
+function renderAll() { renderIdeas(); renderCompMini(); renderAud(); renderPosts(); renderFeedbacks(); renderCustomEvents(); renderReusePicker(); updateBadges(); }
+hydrate(); loadBrandForm(); go('brand'); renderAll();
+</script>
+</body>
+</html>
